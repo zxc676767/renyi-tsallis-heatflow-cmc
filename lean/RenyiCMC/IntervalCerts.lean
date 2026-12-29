@@ -61,12 +61,15 @@ theorem tsallis3_bessel_J0_negative :
     5 * (besselJ0Den 8 + 3 * besselJ0Num 8) < -besselJ0Den 8 := by
   decide
 
-/-- Certified alternating Taylor enclosures for `e^{-1/5}`, `e^{-1/2}`, and `e^{-2}`:
+/-- Certified alternating Taylor enclosures for `e^{-1/5}`, `e^{-1/4}`, `e^{-1/2}`, and `e^{-2}`:
     for `exp(-p/q)`, once `p < (N+1) * q`, odd partial sum is a strict lower bound and even is a strict upper bound. -/
 theorem exp_taylor_enclosures :
     -- e^{-1/5} ∈ (81873075/10^8, 81873076/10^8) via N = 9, 10
     81873075 * expNegDen 5 9 < 100000000 * expNegNum 1 5 9 ∧
     100000000 * expNegNum 1 5 10 < 81873076 * expNegDen 5 10 ∧
+    -- e^{-1/4} ∈ (77880078/10^8, 77880079/10^8) via N = 9, 10
+    77880078 * expNegDen 4 9 < 100000000 * expNegNum 1 4 9 ∧
+    100000000 * expNegNum 1 4 10 < 77880079 * expNegDen 4 10 ∧
     -- e^{-1/2} ∈ (60653065/10^8, 60653066/10^8) via N = 11, 12
     60653065 * expNegDen 2 11 < 100000000 * expNegNum 1 2 11 ∧
     100000000 * expNegNum 1 2 12 < 60653066 * expNegDen 2 12 ∧
@@ -240,6 +243,21 @@ theorem renyi3_deriv5_breakdown_s4 :
   decide
 
 set_option maxRecDepth 2000 in
+/-- **Theorem 1.4(b) (Exact Renyi-4 4th-Derivative Breakdown at s = 4, t = 1/2)**:
+    With `e^{-1/4} ∈ [77880078/10^8, 77880079/10^8]` and `Q_4(s) = 2 + 8 e^{-3/s} + 6 e^{-4/s}`,
+    `(-1)^3 g_4^{(4)}(4) / 3! < 0`! -/
+theorem renyi4_deriv4_breakdown_s4 :
+    let eq : Ival := ⟨77880078, 77880079⟩
+    let eq2 := Ival.mul eq eq
+    let e34 := Ival.mul eq2 eq
+    let e1 := Ival.mul eq2 eq2
+    let q := addIvalLists (Ival.ofInt 2 :: List.replicate 4 (Ival.ofInt 0))
+              (addIvalLists (scaleIvalList 8 (expInvTaylor 3 4 1 4 e34))
+                            (scaleIvalList 6 (expInvTaylor 4 4 1 4 e1)))
+    (renyiDerivVal 4 4 4 1 q).hi < 0 := by
+  decide
+
+set_option maxRecDepth 2000 in
 /-- **Theorem 1.4(b) (Exact Renyi-5 3rd-Derivative Breakdown at s = 4, t = 2/5)**:
     With `e^{-1/2} ∈ [60653065/10^8, 60653066/10^8]` and `Q_5(s) = 2 + 10 e^{-4/s} + 20 e^{-6/s}`,
     `(-1)^2 g_5^{(3)}(4) / 2! < 0`! -/
@@ -251,6 +269,36 @@ theorem renyi5_deriv3_breakdown_s4 :
               (addIvalLists (scaleIvalList 10 (expInvTaylor 4 4 1 3 e1))
                             (scaleIvalList 20 (expInvTaylor 6 4 1 3 e32)))
     (renyiDerivVal 5 3 4 1 q).hi < 0 := by
+  decide
+
+set_option maxRecDepth 2000 in
+/-- **Theorem 1.1(b) (Exact Tsallis-5 5th-Derivative Breakdown at s = 5, t = 1/2)**:
+    For `M_5(s/10) ∝ s^{-2} Q_5(s)` with `Q_5(s) = 2 + 10 e^{-4/s} + 20 e^{-6/s}`,
+    the `h^5` Taylor coefficient `c_5 = (1/5!) d^5/ds^5 [s^{-2} Q_5(s)]|_{s=5}` satisfies `c_5 > 0`,
+    certifying `M_5^{(5)}(1/2) > 0` and hence `T_5^{(5)}(1/2) < 0`! -/
+theorem tsallis5_deriv5_breakdown_s5 :
+    let e5 : Ival := ⟨81873075, 81873076⟩
+    let e5_2 := Ival.mul e5 e5
+    let e45 := Ival.mul e5_2 e5_2
+    let e65 := Ival.mul e45 e5_2
+    let q := addIvalLists (Ival.ofInt 2 :: List.replicate 5 (Ival.ofInt 0))
+              (addIvalLists (scaleIvalList 10 (expInvTaylor 4 5 1 5 e45))
+                            (scaleIvalList 20 (expInvTaylor 6 5 1 5 e65)))
+    -- Coefficient of h^5 in (5+h)^{-2} Q_5(5+h) = ∑_{j=0}^5 (-1)^j (j+1) 5^{-(j+2)} q_{5-j}
+    -- Multiply by 5^7 = 78125 to keep denominators small:
+    -- 5^5 * 1 * q_5 - 5^4 * 2 * q_4 + 5^3 * 3 * q_3 - 5^2 * 4 * q_2 + 5 * 5 * q_1 - 6 * q_0
+    let q0 := q.getD 0 (Ival.ofInt 0)
+    let q1 := q.getD 1 (Ival.ofInt 0)
+    let q2 := q.getD 2 (Ival.ofInt 0)
+    let q3 := q.getD 3 (Ival.ofInt 0)
+    let q4 := q.getD 4 (Ival.ofInt 0)
+    let q5 := q.getD 5 (Ival.ofInt 0)
+    let scaled := Ival.add (Ival.scaleRat 3125 1 q5)
+                  (Ival.add (Ival.scaleRat (-1250) 1 q4)
+                    (Ival.add (Ival.scaleRat 375 1 q3)
+                      (Ival.add (Ival.scaleRat (-100) 1 q2)
+                        (Ival.add (Ival.scaleRat 25 1 q1) (Ival.scaleRat (-6) 1 q0)))))
+    0 < scaled.lo := by
   decide
 
 -- =========================================================================

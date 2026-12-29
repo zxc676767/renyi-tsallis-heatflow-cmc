@@ -12,7 +12,9 @@ import RenyiCMC.SpectralAlgebra
 #print axioms RenyiCMC.renyi8_concavity_breakdown_s5
 #print axioms RenyiCMC.renyi2_deriv9_breakdown_s_half
 #print axioms RenyiCMC.renyi3_deriv5_breakdown_s4
+#print axioms RenyiCMC.renyi4_deriv4_breakdown_s4
 #print axioms RenyiCMC.renyi5_deriv3_breakdown_s4
+#print axioms RenyiCMC.tsallis5_deriv5_breakdown_s5
 #print axioms RenyiCMC.vieta_leading_coeff_all_m_ge_3
 #print axioms RenyiCMC.OrdField.rhp_reciprocal_pos
 #print axioms RenyiCMC.OrdField.almost_periodic_limsup_pos

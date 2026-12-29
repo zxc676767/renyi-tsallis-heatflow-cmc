@@ -41,7 +41,7 @@ Sharp Breakdown of Complete Monotonicity and Concavity for R\'enyi and Tsallis E
 \begin{abstract}
 Let $X_t := X + \sqrt{t}\,Z_d$ ($t>0$) denote the heat-flow smoothing of a random vector $X$ on $\R^d$ by an independent standard Gaussian $Z_d\sim\mathcal{N}(0,I_d)$, with density $f_t$. Motivated by Cheng and Geng's completely monotone conjecture for Shannon entropy along the heat flow (recently refuted at order $5$ by Gu and Sellke, 2026) and by Wu, Yu, and Guo's study of R\'enyi and Tsallis entropies (\emph{IEEE Trans.\ Inform.\ Theory}, 2025), we establish the exact analytic mechanisms governing complete monotonicity and concavity of the R\'enyi entropy $h_\alpha(X_t)=\frac{1}{1-\alpha}\ln\int_{\R^d} f_t^\alpha$ and Tsallis entropy $T_\alpha(X_t)=\frac{1}{\alpha-1}(1-\int_{\R^d} f_t^\alpha)$ for integer orders $\alpha=m\ge 2$.
 
-We prove four main theorems, all witnessed already by a Bernoulli coin flip. First, we derive an exact Bessel--Laplace spectral representation for $M_m(t)=\int_\R f_t^m$ on $X\sim\mathrm{Bern}(1/2)$, explaining why Tsallis-$2$ is a unique miracle (nonnegative kernel $K_2(u)\propto\cos^2\sqrt{u}\ge 0$) whereas Tsallis-$3$ has spectral density $K_3(u)\propto 1+3J_0(2\sqrt{2u})$ attaining $1+3J_0(\frac{19}{5})<-0.207<0$, refuting complete monotonicity of $T_3$ (and explicitly $T_3^{(9)}<0$, $T_5^{(5)}<0$). Second, in stark contrast to Tsallis-$2$, we prove via Bernstein's theorem and an exact Bessel--Laplace expansion with growing oscillation amplitude $\Theta(u^{1/4})$ that R\'enyi-$2$ entropy $h_2(X+\sqrt{t}\,Z)$ fails complete monotonicity for \emph{every} non-degenerate $\mathrm{Bern}(p)$ law ($p\in(0,1)$), with explicit violation $h_2^{(9)}(\frac{1}{8})<0$ at $p=\frac{1}{2}$. Third, via Vieta's formula on the collision polynomial $F_m(u)=\sum_{j=0}^m\binom{m}{j}u^{j(m-j)}$, we prove that for \emph{every} dimension $d\ge 1$ and \emph{every} integer $m\ge 3$, $h_m'(\mathrm{Bern}(1/2)+\sqrt{t}\,Z_d)$ has a pole strictly inside the open right half-plane $\{\RePart(z)>0\}$ (and likewise at $m=2$ in every $d\ge 2$ for three equidistant points), universally destroying complete monotonicity. Fourth, we prove that even \emph{concavity} ($k=2$, $h_m''(t)\le 0$) along the linear heat flow breaks down on $\mathrm{Bern}(1/2)$ at the sharp integer threshold $m=8$ ($h_8''(\frac{5}{16})>0$). All finite-order derivative violations, Bessel negativity, Vieta bounds, and algebraic lemmas are formally certified in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
+We prove four main theorems, all witnessed already by a Bernoulli coin flip. First, we derive an exact Bessel--Laplace spectral representation for $M_m(t)=\int_\R f_t^m$ on $X\sim\mathrm{Bern}(1/2)$, explaining why Tsallis-$2$ is a unique miracle (nonnegative kernel $K_2(u)\propto\cos^2\sqrt{u}\ge 0$) whereas Tsallis-$3$ has spectral density $K_3(u)\propto 1+3J_0(2\sqrt{2u})$ attaining $1+3J_0(\frac{19}{5})<-0.207<0$, refuting complete monotonicity of $T_3$ (and explicitly certifying $T_5^{(5)}(\frac{1}{2})<0$). Second, in stark contrast to Tsallis-$2$, we prove via Bernstein's theorem and an exact Bessel--Laplace expansion with growing oscillation amplitude $\Theta(u^{1/4})$ that R\'enyi-$2$ entropy $h_2(X+\sqrt{t}\,Z)$ fails complete monotonicity for \emph{every} non-degenerate $\mathrm{Bern}(p)$ law ($p\in(0,1)$), with explicit violation $h_2^{(9)}(\frac{1}{8})<0$ at $p=\frac{1}{2}$. Third, via Vieta's formula on the collision polynomial $F_m(u)=\sum_{j=0}^m\binom{m}{j}u^{j(m-j)}$, we prove that for \emph{every} dimension $d\ge 1$ and \emph{every} integer $m\ge 3$, $h_m'(\mathrm{Bern}(1/2)+\sqrt{t}\,Z_d)$ has a pole strictly inside the open right half-plane $\{\RePart(z)>0\}$ (and likewise at $m=2$ in every $d\ge 2$ for three equidistant points), universally destroying complete monotonicity. Fourth, complementing Wu and Yu's recent proof of R\'enyi concavity for $\alpha\in[1,2]$ (\texttt{arXiv:2611.13040}, November 2026), we prove that \emph{concavity} ($k=2$, $h_m''(t)\le 0$) along the linear heat flow breaks down on $\mathrm{Bern}(1/2)$ at $m=8$ ($h_8''(\frac{5}{16})>0$) and establish the exact asymptotic law $\lim_{m\to\infty} m^2 g_m''(2tm)=\frac{1-2t}{16t^3}>0$ for every $t\in(\frac{1}{4},\frac{1}{2})$. All finite-order derivative violations, Bessel negativity, Vieta bounds, and algebraic lemmas are formally certified in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
 \end{abstract}
 
 \subjclass[2010]{Primary 94A17, 60E10; Secondary 30B50, 33C10, 44A10}
@@ -61,7 +61,7 @@ both recovering the differential Shannon entropy $h(X_t) = -\int_{\R^d} f_t\ln f
 
 A smooth function $\phi:(0,\infty)\to\R$ is \emph{completely monotone} if $(-1)^k \phi^{(k)}(t)\ge 0$ for all $k\ge 0$ and $t>0$; by Bernstein's theorem, this holds if and only if $\phi(t)=\int_0^\infty e^{-tu}\,d\mu(u)$ is the Laplace transform of a nonnegative Borel measure $\mu$ on $[0,\infty)$. Motivated by Costa's concavity of entropy power ($h''(X_t)\le 0$) \cite{Cos85} and McKean's conjecture on higher time derivatives of entropy, Cheng and Geng \cite{CG15} formulated the \emph{Completely Monotone Conjecture} (CMC), asking whether $h'(X_t)$ is completely monotone, i.e., $(-1)^{k-1}\frac{d^k}{dt^k} h(X_t) \ge 0$ for all $k\ge 1$. Following verifications up to order $k=4$ \cite{CG15,ZAG18}, Gu and Sellke \cite{GS26} recently constructed an intricate distribution refuting the Shannon CMC at $k=5$.
 
-In parallel, Wu, Yu, and Guo \cite{WYG25} systematically investigated complete monotonicity of R\'enyi and Tsallis entropies along the heat flow, confirming low-order derivatives ($k\le 3,4$) in restricted parameter regimes and highlighting that Tsallis-$2$ entropy $T_2(X_t)=1-M_2(t)$ is \emph{universally} completely monotone because Plancherel's theorem writes $M_2(t)=(2\pi)^{-d}\int_{\R^d} e^{-t|\xi|^2}|\varphi_X(\xi)|^2\,d\xi$ directly as a Laplace transform of a nonnegative measure.
+In parallel, Wu, Yu, and Guo \cite{WYG25} systematically investigated complete monotonicity of R\'enyi and Tsallis entropies along the heat flow, confirming low-order derivatives ($k\le 3,4$) in restricted parameter regimes and highlighting that Tsallis-$2$ entropy $T_2(X_t)=1-M_2(t)$ is \emph{universally} completely monotone because Plancherel's theorem writes $M_2(t)=(2\pi)^{-d}\int_{\R^d} e^{-t|\xi|^2}|\varphi_X(\xi)|^2\,d\xi$ directly as a Laplace transform of a nonnegative measure. Very recently, Wu and Yu \cite{WY26} proved that R\'enyi entropy $h_\alpha(X_t)$ is concave along the linear heat flow for all orders $\alpha\in[1,2]$ (extending to Riemannian manifolds under curvature-dimension bounds).
 
 This leaves three sharp structural questions:
 \begin{enumerate}[label=\textup{(\arabic*)}]
@@ -88,7 +88,7 @@ K_m(u) = \frac{2\,u^{\frac{m-3}{2}}}{\Gamma(\frac{m-1}{2})}
 In particular:
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item At $m=2$, $K_2(u)=\frac{4}{\sqrt{\pi u}}\cos^2(\sqrt{u})\ge 0$ everywhere, recovering universal complete monotonicity of Tsallis-$2$.
-\item At $m=3$, $K_3(u)=2+6J_0(2\sqrt{2u})$ takes strictly negative values: at $2\sqrt{2u}=\frac{19}{5}$, $1+3J_0(\frac{19}{5})<-0.207<0$. Hence $T_3(X_t)$ is \emph{not} completely monotone (explicitly $(-1)^9 M_3^{(9)}(t)<0$ at $s=5.3$), and likewise $T_m(X_t)$ fails complete monotonicity at $k=6$ for $m=4$ and $k=5$ for $m=5$ ($s=5$, $t=\frac{1}{2}$).
+\item At $m=3$, $K_3(u)=2+6J_0(2\sqrt{2u})$ takes strictly negative values: at $2\sqrt{2u}=\frac{19}{5}$, $1+3J_0(\frac{19}{5})<-0.207<0$. Hence $T_3(X_t)$ is \emph{not} completely monotone; moreover, at $m=5$ we certify the explicit fifth-derivative violation $T_5^{(5)}(\frac{1}{2})<0$ (equivalently $M_5^{(5)}(\frac{1}{2})>0$, at $s=5$).
 \end{enumerate}
 \end{theorem}
 
@@ -112,10 +112,14 @@ Let $d\ge 1$ be any dimension and let $m\ge 2$ be any integer.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Sharp Breakdown of Concavity at $m=8$ and Finite-Order Table]\label{thm:concavity}
-For $X\sim\mathrm{Bern}(1/2)$ on $\{0,1\}\subset\R$:
+\begin{theorem}[Breakdown of Concavity at $m=8$, Asymptotic Non-Concavity Law, and Finite-Order Table]\label{thm:concavity}
+For $X\sim\mathrm{Bern}(1/2)$ on $\{0,1\}\subset\R$, write $g_m(s):=\frac{1}{2}\ln s-\frac{1}{m-1}\ln Q_m(s)$ so that $h_m(\frac{s}{2m})=\mathrm{const}+g_m(s)$:
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item Although $h_m(X+\sqrt{t}\,Z)$ is concave ($h_m''(t)<0$ for all $t>0$) for $m\in\{2,3,4,5,6,7\}$, \emph{concavity breaks down} at the sharp integer threshold $m=8$: at $t=\frac{5}{16}$ ($s=2mt=5$), $h_8''(\frac{5}{16})>0$ (and $h_m''(t)>0$ occurs for all integers $m\ge 8$).
+\item Complementing Wu--Yu's concavity theorem for $\alpha\in[1,2]$ \cite{WY26} (numerical inspection shows $h_m''(t)<0$ on $\mathrm{Bern}(1/2)$ for $m\in\{3,4,5,6,7\}$), \emph{concavity breaks down} at $m=8$: at $t=\frac{5}{16}$ ($s=2mt=5$), $h_8''(\frac{5}{16})>0$. Moreover, for \emph{every} fixed $t\in(\frac{1}{4},\frac{1}{2})$,
+\begin{equation}\label{eq:curie-weiss}
+\lim_{m\to\infty} m^2\, g_m''(2tm) \;=\; \frac{1-2t}{16\,t^3} \;>\; 0,
+\end{equation}
+so $h_m''(t)>0$ on the entire open interval $(\frac{1}{4},\frac{1}{2})$ for all sufficiently large $m$.
 \item Across integer orders $m\in\{2,3,4,5,8\}$, the earliest derivative orders $k$ violating $(-1)^{k-1}h_m^{(k)}(t)\ge 0$ on $\mathrm{Bern}(1/2)$ occur at $(m,k)=(8,2)$, $(5,3)$, $(4,4)$, $(3,5)$, and $(2,9)$ (Table~\ref{tab:renyi}), all machine-certified via exact rational interval arithmetic in Lean~4.16.0.
 \end{enumerate}
 \end{theorem}
@@ -180,7 +184,7 @@ K_2(u) = \frac{2}{\sqrt{\pi u}} + 2 u^{-1/4}\sqrt{\frac{2}{2\pi\sqrt{u}}}\cos(2\
 \[
 J_0\!\left(\frac{19}{5}\right) \;<\; \sum_{n=0}^{8}\frac{(-1)^n (19/10)^{2n}}{(n!)^2} \approx -0.402555 \;<\; -\frac{1}{3},
 \]
-certified in Lean~4 (Section~\ref{sec:lean}). Thus $K_3(u)<0$ on a nonempty open interval around $u=\frac{361}{200}$. By uniqueness of the Laplace transform and Bernstein's theorem, $M_3(t)$ is not completely monotone, refuting complete monotonicity of $T_3(X_t)=\frac{1}{2}(1-M_3(t))$.
+certified in Lean~4 (Section~\ref{sec:lean}). Thus $K_3(u)<0$ on a nonempty open interval around $u=\frac{361}{200}$. Since $K_3$ is continuous and $M_3(s/6)\to 0$ as $s\to\infty$ (ruling out any point mass at $u=0$), uniqueness of the Laplace transform and Bernstein's theorem imply that $M_3(t)$ is not completely monotone, refuting complete monotonicity of $T_3(X_t)=\frac{1}{2}(1-M_3(t))$. For $m=5$, $M_5(s/10)\propto s^{-2}(2+10e^{-4/s}+20e^{-6/s})$, and interval evaluation of the $h^5$-coefficient of $(5+h)^{-2}Q_5(5+h)$ in Section~\ref{sec:lean} certifies $M_5^{(5)}(\frac{1}{2})>0$, i.e., $T_5^{(5)}(\frac{1}{2})<0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:renyi2}]
@@ -189,7 +193,7 @@ For $X\sim\mathrm{Bern}(p)$ ($p\in(0,1)$), Lemma~\ref{lem:collision} gives $M_2(
 F(s) := \frac{d}{ds} h_2\!\left(\frac{s}{4}\right) = \frac{1}{2s} - \frac{c\,e^{-1/s}}{s^2(1 + c\,e^{-1/s})}.
 \]
 
-(a) When $p=\frac{1}{2}$ ($c=1$), suppose $F$ were completely monotone. By Bernstein's theorem, $F(z)=\int_0^\infty e^{-zu}\,d\mu(u)$ extends analytically to $\{\RePart(z)>0\}$ and satisfies $|F(x+iy)|\le F(x)$ for all $x>0, y\in\R$. However, $1+e^{-1/z}$ has a simple zero at $z_0=-i/\pi$ with $\frac{d}{dz}(1+e^{-1/z})|_{z_0}=e^{-1/z_0}/z_0^2=-1/z_0^2$, so $F(z)$ has a simple pole at $z_0=-i/\pi$ of residue $+1$ (coming from $-\frac{e^{-1/z}}{z^2(1+e^{-1/z})} \sim -\frac{1}{z-z_0}$). Letting $x\to 0^+$ along $z=x-i/\pi$ gives $|F(x-i/\pi)|=\frac{1}{x}+O(1)$, whereas $F(x)=\frac{1}{2x}+O(e^{-1/x})$, so $\lim_{x\to 0^+}|F(x-i/\pi)|/F(x)=2>1$, contradiction. The explicit finite-order violation $h_2^{(9)}(\frac{1}{8})<0$ is machine-certified in Section~\ref{sec:lean}.
+(a) When $p=\frac{1}{2}$ ($c=1$), suppose $F$ were completely monotone. By Bernstein's theorem, $F(z)=\int_0^\infty e^{-zu}\,d\mu(u)$ extends analytically to $\{\RePart(z)>0\}$ and satisfies $|F(x+iy)|\le F(x)$ for all $x>0, y\in\R$. However, $1+e^{-1/z}$ has a simple zero at $z_0=-i/\pi$ with $\frac{d}{dz}(1+e^{-1/z})|_{z_0}=e^{-1/z_0}/z_0^2=-1/z_0^2$, so $F(z)$ has a simple pole at $z_0=-i/\pi$ of residue $-1$ (coming from $-\frac{e^{-1/z}}{z^2(1+e^{-1/z})} \sim -\frac{1}{z-z_0}$). Letting $x\to 0^+$ along $z=x-i/\pi$ gives $|F(x-i/\pi)|=\frac{1}{x}+O(1)$, whereas $F(x)=\frac{1}{2x}+O(e^{-1/x})$, so $\lim_{x\to 0^+}|F(x-i/\pi)|/F(x)=2>1$, contradiction. The explicit finite-order violation $h_2^{(9)}(\frac{1}{8})<0$ is machine-certified in Section~\ref{sec:lean}.
 
 (b) When $0<c<1$, for every $s>0$ we have $0<c\,e^{-1/s}<c<1$, so the geometric series converges absolutely:
 \[
@@ -214,7 +218,7 @@ S_c = \lim_{T\to\infty}\frac{1}{T}\int_{V_\varepsilon}^{V_\varepsilon+T}\psi_c^2
 = 2B_c \limsup_{T\to\infty}\frac{1}{T}\int_{V_\varepsilon}^{V_\varepsilon+T}\psi_c^+
 \;\le\; 2B_c(M_+ + \varepsilon).
 \]
-Letting $\varepsilon\to 0$ yields $M_+ \ge \frac{S_c}{2B_c} > 0$. Choosing a sequence $v_k\to\infty$ with $\psi_c(v_k) \ge \frac{S_c}{4B_c} > 0$ gives $\rho_c(v_k^2/4) \le \frac{1}{2} - \frac{S_c}{4B_c\sqrt{2\pi}}\,v_k^{1/2} + O_c(v_k^{-1/2}) \to -\infty$. By uniqueness of the Laplace transform and Bernstein's theorem, $F(s)$ is not completely monotone for any $p\in(0,1)$.
+Letting $\varepsilon\to 0$ yields $M_+ \ge \frac{S_c}{2B_c} > 0$. Choosing a sequence $v_k\to\infty$ with $\psi_c(v_k) \ge \frac{S_c}{4B_c} > 0$ gives $\rho_c(v_k^2/4) \le \frac{1}{2} - \frac{S_c}{4B_c\sqrt{2\pi}}\,v_k^{1/2} + O_c(v_k^{-1/2}) \to -\infty$. Since $\rho_c$ is continuous on $(0,\infty)$ and $F(s)=\frac{1}{2s}+O(s^{-2})\to 0$ as $s\to\infty$ (ruling out any point mass at $u=0$), uniqueness of the Laplace transform and Bernstein's theorem imply that $F(s)$ is not completely monotone for any $p\in(0,1)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:rhp}]
@@ -257,15 +261,34 @@ h_8''\!\left(\frac{5}{16}\right) > 0
 \;\Longleftrightarrow\;
 4375\,A(y)^2 + 50\bigl(C(y)A(y) - B(y)^2\bigr) < 0.
 \]
-Using the alternating Taylor series of $e^{-1/5}$, the $9$-th and $10$-th partial sums certify $y\in[0.81873075, 0.81873076]$, on which monotonicity of each monomial yields the strict interval upper bound $4375\,A(y_{\mathrm{hi}})^2 + 50(C_{\mathrm{hi}}(y_{\mathrm{lo}},y_{\mathrm{hi}})A(y_{\mathrm{hi}}) - B(y_{\mathrm{lo}})^2) < -6269 < 0$, proving $h_8''(\frac{5}{16})>0$. The analogous exact rational interval certificates for $(m,k)=(5,3), (4,4), (3,5), (2,9)$ are verified inside the Lean~4.16.0 kernel in Section~\ref{sec:lean}.
+Using the alternating Taylor series of $e^{-1/5}$, the $9$-th and $10$-th partial sums certify $y\in[0.81873075, 0.81873076]$, on which monotonicity of each monomial yields the strict interval upper bound $4375\,A(y_{\mathrm{hi}})^2 + 50(C_{\mathrm{hi}}(y_{\mathrm{lo}},y_{\mathrm{hi}})A(y_{\mathrm{hi}}) - B(y_{\mathrm{lo}})^2) < -6269 < 0$, proving $h_8''(\frac{5}{16})>0$.
+
+To prove the asymptotic law \eqref{eq:curie-weiss}, let $c:=2t\in(\frac{1}{2},1)$ and $s:=cm$. Under the tilted Gibbs distribution $p_j(s) := \binom{m}{j}e^{-A_j/s}/Q_m(s)$ on $j\in\{0,\dots,m\}$ where $A_j:=j(m-j)=\frac{m^2}{4}-k_j^2$ ($k_j:=j-\frac{m}{2}$), differentiating $\ln Q_m(s)$ directly gives the exact cumulant identity
+\[
+(\ln Q_m)''(s) = -\frac{2}{s^3}\mathbb{E}_s[A] + \frac{1}{s^4}\operatorname{Var}_s(A),
+\qquad
+g_m''(s) = \frac{1}{s^4}\left(\frac{2s}{m-1}\mathbb{E}_s[A] - \frac{s^2}{2} - \frac{1}{m-1}\operatorname{Var}_s(A)\right).
+\]
+Multiply numerator and denominator of $p_j(s)$ by $2^{-m}e^{m^2/(4s)}$, so $p_j(s)=2^{-m}\binom{m}{j}e^{k_j^2/(cm)}/Z_m$ with $Z_m:=\sum_{j=0}^m 2^{-m}\binom{m}{j}e^{k_j^2/(cm)}\ge 1$. By the elementary Chernoff bound ($\cosh(u)\le e^{u^2/2}$ gives $2^{-m}\binom{m}{j}e^{\lambda k_j}\le (\cosh(\lambda/2))^m\le e^{m\lambda^2/8}$; optimize at $\lambda=4k_j/m$), we have $2^{-m}\binom{m}{j}\le e^{-2k_j^2/m}$ for every $j$. Setting $\alpha:=2-\frac{1}{c}>0$, every Gibbs weight satisfies $p_j(s)\le e^{-\alpha k_j^2/m}$. Consequently, for each $r\in\{1,2\}$,
+\[
+\mathbb{E}_s[k^{2r}] \;\le\; \sum_{j=0}^{m} k_j^{2r} e^{-\alpha k_j^2/m}
+\;\le\; 2\int_0^\infty x^{2r} e^{-\alpha x^2/m}\,dx + 2\max_{x\ge 0} x^{2r} e^{-\alpha x^2/m}
+= O_\alpha\bigl(m^{r+\frac{1}{2}}\bigr).
+\]
+Since $\mathbb{E}_s[A]=\frac{m^2}{4}-\mathbb{E}_s[k^2]=\frac{m^2}{4}-O_\alpha(m^{3/2})$ and $\operatorname{Var}_s(A)\le\mathbb{E}_s[(\frac{m^2}{4}-A)^2]=\mathbb{E}_s[k^4]=O_\alpha(m^{5/2})$, we obtain
+\[
+m^2 g_m''(cm) = \frac{1}{c^4 m^2}\left(\frac{c(1-c)}{2}m^2 - O_\alpha(m^{3/2})\right)
+\;\longrightarrow\; \frac{1-c}{2c^3} = \frac{1-2t}{16t^3} \;>\; 0
+\]
+as $m\to\infty$, proving \eqref{eq:curie-weiss}. The exact rational interval certificates for $(m,k)=(5,3), (4,4), (3,5), (2,9)$ are all verified inside the Lean~4.16.0 kernel in Section~\ref{sec:lean}.
 \end{proof}
 
 \section{Complete Machine-Checked Verification in Lean~4.16.0}\label{sec:lean}
 
 We accompany this paper with a self-contained, zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project (\texttt{lean/}, audited via \texttt{lake build} and \texttt{\#print axioms}) certifying:
 \begin{enumerate}[label=\textup{(\arabic*)}]
-\item \emph{Exact Bessel negativity for Tsallis-$3$ (Theorem~\ref{thm:tsallis}):} kernel proof (\texttt{decide}) that the $8$-th alternating partial sum of $J_0(\frac{19}{5})$ satisfies $1+3S_8(\frac{19}{5})<0$ with strictly decreasing terms for $n\ge 2$.
-\item \emph{Exact rational interval certificates for R\'enyi concavity and CMC breakdown (Theorems~\ref{thm:renyi2} and \ref{thm:concavity}):} alternating Taylor bounds for $e^{-1/5}, e^{-1/2}, e^{-2}$ and kernel-certified interval evaluations proving $h_8''(\frac{5}{16})>0$ (non-concavity!), $h_5'''(\frac{2}{5})<0$, $h_3^{(5)}(\frac{2}{3})<0$, and $h_2^{(9)}(\frac{1}{8})<0$.
+\item \emph{Exact Bessel negativity for Tsallis-$3$ and fifth-derivative breakdown for Tsallis-$5$ (Theorem~\ref{thm:tsallis}):} kernel proof (\texttt{decide}) that the $8$-th alternating partial sum of $J_0(\frac{19}{5})$ satisfies $1+3S_8(\frac{19}{5})<0$ with strictly decreasing terms for $n\ge 2$, plus certified interval evaluation of $T_5^{(5)}(\frac{1}{2})<0$.
+\item \emph{Exact rational interval certificates for R\'enyi concavity and CMC breakdown (Theorems~\ref{thm:renyi2} and \ref{thm:concavity}):} alternating Taylor bounds for $e^{-1/5}, e^{-1/4}, e^{-1/2}, e^{-2}$ and kernel-certified interval evaluations proving all five rows of Table~\ref{tab:renyi}: $h_8''(\frac{5}{16})>0$ (non-concavity!), $h_5'''(\frac{2}{5})<0$, $h_4^{(4)}(\frac{1}{2})>0$, $h_3^{(5)}(\frac{2}{3})<0$, and $h_2^{(9)}(\frac{1}{8})<0$.
 \item \emph{All-order Vieta leading-coefficient induction and ordered-field algebra (Theorems~\ref{thm:renyi2} and \ref{thm:rhp}):} complete inductive proof that $L_m \ge 6 > 2$ for \emph{every} integer $m\ge 3$, exact Bernoulli variance identity, complex reciprocal right-half-plane preservation $\RePart(w)>0 \Rightarrow \RePart(1/w)>0$, and the $L^2$-positivity lemma $S\le 2BM_+ \Rightarrow M_+>0$.
 \end{enumerate}
 
@@ -295,6 +318,11 @@ IEEE Trans.\ Inform.\ Theory \textbf{60} (2014), 2687--2693.
 H.~Wu, L.~Yu, and L.~Guo,
 \emph{On the complete monotonicity of R\'enyi entropy},
 IEEE Trans.\ Inform.\ Theory (2025); arXiv:2312.01819.
+
+\bibitem{WY26}
+H.~Wu and L.~Yu,
+\emph{On the concavity of R\'enyi entropy and R\'enyi entropy power along heat flows on manifolds},
+arXiv:2611.13040, November 2026.
 
 \bibitem{ZAG18}
 X.~Zhang, V.~Anantharam, and Y.~Geng,
