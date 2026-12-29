@@ -18,4 +18,7 @@ import RenyiCMC.SpectralAlgebra
 #print axioms RenyiCMC.vieta_leading_coeff_all_m_ge_3
 #print axioms RenyiCMC.OrdField.rhp_reciprocal_pos
 #print axioms RenyiCMC.OrdField.almost_periodic_limsup_pos
+#print axioms RenyiCMC.OrdField.renyi_1d_sos_dissipation_identity
+#print axioms RenyiCMC.OrdField.renyi_1d_concavity_all_alpha_le_3
+#print axioms RenyiCMC.OrdField.cosine_power_nonconcavity_all_alpha_gt_3
 #print axioms RenyiCMC.bernoulli_tuple_variance_nat

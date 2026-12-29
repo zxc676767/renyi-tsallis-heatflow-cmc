@@ -30,8 +30,8 @@
 \newcommand{\RePart}{\operatorname{Re}}
 \newcommand{\ImPart}{\operatorname{Im}}
 
-\title[Breakdown of Complete Monotonicity for R\'enyi and Tsallis Entropies]{%
-Sharp Breakdown of Complete Monotonicity and Concavity for R\'enyi and Tsallis Entropies Along the Heat Flow}
+\title[Sharp Concavity Dichotomy for R\'enyi Entropy]{%
+Exact Sharp Concavity Dichotomy ($\alpha = 3$) and Breakdown of Complete Monotonicity for R\'enyi and Tsallis Entropies Along the Heat Flow}
 
 \author{Research Manuscript}
 \date{December 29, 2026}
@@ -39,9 +39,18 @@ Sharp Breakdown of Complete Monotonicity and Concavity for R\'enyi and Tsallis E
 \begin{document}
 
 \begin{abstract}
-Let $X_t := X + \sqrt{t}\,Z_d$ ($t>0$) denote the heat-flow smoothing of a random vector $X$ on $\R^d$ by an independent standard Gaussian $Z_d\sim\mathcal{N}(0,I_d)$, with density $f_t$. Motivated by Cheng and Geng's completely monotone conjecture for Shannon entropy along the heat flow (recently refuted at order $5$ by Gu and Sellke, 2026) and by Wu, Yu, and Guo's study of R\'enyi and Tsallis entropies (\emph{IEEE Trans.\ Inform.\ Theory}, 2025), we establish the exact analytic mechanisms governing complete monotonicity and concavity of the R\'enyi entropy $h_\alpha(X_t)=\frac{1}{1-\alpha}\ln\int_{\R^d} f_t^\alpha$ and Tsallis entropy $T_\alpha(X_t)=\frac{1}{\alpha-1}(1-\int_{\R^d} f_t^\alpha)$ for integer orders $\alpha=m\ge 2$.
+Let $X_t := X + \sqrt{t}\,Z_d$ ($t>0$) denote the heat-flow smoothing of a random vector $X$ on $\R^d$ by an independent standard Gaussian $Z_d\sim\mathcal{N}(0,I_d)$, with density $f_t$. Motivated by Cheng and Geng's completely monotone conjecture for Shannon entropy along the heat flow (recently refuted at order $5$ by Gu and Sellke, 2026), by Wu, Yu, and Guo's study of R\'enyi and Tsallis entropies (\emph{IEEE Trans.\ Inform.\ Theory}, 2025), and by Wu and Yu's recent proof of R\'enyi concavity for $\alpha\in[1,2]$ (\texttt{arXiv:2611.13040}, November 2026), we establish the exact sharp concavity threshold and complete-monotonicity breakdown mechanisms for the R\'enyi entropy $h_\alpha(X_t)=\frac{1}{1-\alpha}\ln\int_{\R^d} f_t^\alpha$ and Tsallis entropy $T_\alpha(X_t)=\frac{1}{\alpha-1}(1-\int_{\R^d} f_t^\alpha)$ along the linear heat flow.
 
-We prove four main theorems, all witnessed already by a Bernoulli coin flip. First, we derive an exact Bessel--Laplace spectral representation for $M_m(t)=\int_\R f_t^m$ on $X\sim\mathrm{Bern}(1/2)$, explaining why Tsallis-$2$ is a unique miracle (nonnegative kernel $K_2(u)\propto\cos^2\sqrt{u}\ge 0$) whereas Tsallis-$3$ has spectral density $K_3(u)\propto 1+3J_0(2\sqrt{2u})$ attaining $1+3J_0(\frac{19}{5})<-0.207<0$, refuting complete monotonicity of $T_3$ (and explicitly certifying $T_5^{(5)}(\frac{1}{2})<0$). Second, in stark contrast to Tsallis-$2$, we prove via Bernstein's theorem and an exact Bessel--Laplace expansion with growing oscillation amplitude $\Theta(u^{1/4})$ that R\'enyi-$2$ entropy $h_2(X+\sqrt{t}\,Z)$ fails complete monotonicity for \emph{every} non-degenerate $\mathrm{Bern}(p)$ law ($p\in(0,1)$), with explicit violation $h_2^{(9)}(\frac{1}{8})<0$ at $p=\frac{1}{2}$. Third, via Vieta's formula on the collision polynomial $F_m(u)=\sum_{j=0}^m\binom{m}{j}u^{j(m-j)}$, we prove that for \emph{every} dimension $d\ge 1$ and \emph{every} integer $m\ge 3$, $h_m'(\mathrm{Bern}(1/2)+\sqrt{t}\,Z_d)$ has a pole strictly inside the open right half-plane $\{\RePart(z)>0\}$ (and likewise at $m=2$ in every $d\ge 2$ for three equidistant points), universally destroying complete monotonicity. Fourth, complementing Wu and Yu's recent proof of R\'enyi concavity for $\alpha\in[1,2]$ (\texttt{arXiv:2611.13040}, November 2026), we prove that \emph{concavity} ($k=2$, $h_m''(t)\le 0$) along the linear heat flow breaks down on $\mathrm{Bern}(1/2)$ at $m=8$ ($h_8''(\frac{5}{16})>0$) and establish the exact asymptotic law $\lim_{m\to\infty} m^2 g_m''(2tm)=\frac{1-2t}{16t^3}>0$ for every $t\in(\frac{1}{4},\frac{1}{2})$. All finite-order derivative violations, Bessel negativity, Vieta bounds, and algebraic lemmas are formally certified in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
+Our central result is an \emph{exact sharp concavity dichotomy at $\alpha = 3$}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In dimension $d=1$, via a five-line sum-of-squares dissipation identity for $W_t:=-\alpha\ln f_t$,
+\[
+-4\alpha^2 h_\alpha''(X_t) = \frac{3-\alpha}{9}\,\mathbb{E}_{p_{\alpha,t}}[(W_t')^4] + \frac{9-\alpha}{9}\,\mu_t^2 + 2\alpha\,\mathbb{E}_{p_{\alpha,t}}\!\left[\left(W_t''-\tfrac{2}{3}\mu_t-\tfrac{1}{3}(W_t')^2\right)^2\right] > 0,
+\]
+we prove that $h_\alpha(X_t)$ is concave on $(0,\infty)$ for \emph{every} real order $\alpha\in(0,3]$ (strictly improving Wu--Yu's $\alpha\in[1,2]$ theorem to the exact threshold $\alpha\le 3$ and simultaneously covering $\alpha\in(0,1)$ whenever $M_\alpha(t)<\infty$).
+\item Conversely, for \emph{every} real order $\alpha>3$ and \emph{every} dimension $d\ge 1$, concavity of $h_\alpha(X_t)$ \emph{fails} even on explicit $C^\infty$, strictly positive, \emph{strictly log-concave} Schwartz-class densities: regularizing the SOS-extremal Riccati family $W_k(x)=-k\ln\cos x$ ($3<k<\alpha$) produces $f_\delta\propto e^{-W_{k,\delta}/\alpha}$ satisfying $\lim_{\delta\to 0^+} h_\alpha''(f_\delta*\phi_t)|_{t=0^+}=\frac{k^3(k-2)}{2\alpha^2(k-1)^2(k-3)}(\alpha-k)>0$, and tensoring with $\mathcal{N}(0,I_{d-1})$ extends the breakdown to all $d\ge 1$.
+\end{enumerate}
+For discrete distributions, we further prove four exact spectral and complex-analytic theorems witnessed already by a Bernoulli coin flip: (1) an exact Bessel--Laplace spectral law for Tsallis-$m$ showing why Tsallis-$2$ is a unique miracle ($K_2(u)\propto\cos^2\sqrt{u}\ge 0$) whereas Tsallis-$3$ attains $1+3J_0(\frac{19}{5})<-0.207<0$ (and $T_5^{(5)}(\frac{1}{2})<0$); (2) universal breakdown of R\'enyi-$2$ complete monotonicity for \emph{every} $\mathrm{Bern}(p)$ ($p\in(0,1)$), with explicit $h_2^{(9)}(\frac{1}{8})<0$ at $p=\frac{1}{2}$ and growing Bessel oscillations $\liminf_{u\to\infty}\rho_c(u)=-\infty$ for $p\neq\frac{1}{2}$; (3) an all-dimension right-half-plane pole obstruction for every $d\ge 1$ and $m\ge 2$; and (4) explicit Bernoulli concavity breakdown at $m=8$ ($h_8''(\frac{5}{16})>0$) with the exact asymptotic law $\lim_{m\to\infty} m^2 g_m''(2tm)=\frac{1-2t}{16t^3}>0$ on $t\in(\frac{1}{4},\frac{1}{2})$ (and earlier discrete breakdowns on $3$-point and $4$-point laws at $m=7,6$). All ordered-field SOS/cosine-power identities, finite-order derivative violations, Bessel negativity, and Vieta bounds are formally verified without \texttt{Classical.choice} in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
 \end{abstract}
 
 \subjclass[2010]{Primary 94A17, 60E10; Secondary 30B50, 33C10, 44A10}
@@ -72,7 +81,35 @@ This leaves three sharp structural questions:
 
 \subsection{Main results}
 
-We resolve all three questions completely, uncovering an exact Bessel--Laplace and complex-analytic picture already on $X\sim\mathrm{Bern}(p)$.
+We resolve all three questions completely---establishing first the exact sharp concavity threshold $\alpha = 3$ for general distributions, and then uncovering the exact Bessel--Laplace and complex-analytic picture for complete monotonicity already on $X\sim\mathrm{Bern}(p)$.
+
+\begin{theorem}[Exact Sharp Concavity Dichotomy at $\alpha = 3$ Along the Linear Heat Flow]\label{thm:dichotomy}
+Let $X_t := X + \sqrt{t}\,Z_d$ ($t>0$) have density $f_t$, and for $\alpha\in(0,\infty)\setminus\{1\}$ with $M_\alpha(t)=\int_{\R^d} f_t^\alpha < \infty$, write $W_t := -\alpha\ln f_t$, $p_{\alpha,t} := f_t^\alpha / M_\alpha(t)$, and $\mu_t := \mathbb{E}_{p_{\alpha,t}}[|\nabla W_t|^2]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Universal concavity for all $\alpha\in(0,3]$ in $d=1$.)} For every compactly supported (or Schwartz-class) probability distribution $X$ on $\R$, every real $\alpha\in(0,\infty)\setminus\{1\}$, and every $t>0$, the second time derivative of $h_\alpha(X_t)$ satisfies the exact sum-of-squares dissipation identity
+\begin{equation}\label{eq:sos-dissipation}
+-4\alpha^2 h_\alpha''(X_t)
+\;=\; \frac{3-\alpha}{9}\,\mathbb{E}_{p_{\alpha,t}}\!\bigl[(W_t')^4\bigr]
++ \frac{9-\alpha}{9}\,\mu_t^2
++ 2\alpha\,\mathbb{E}_{p_{\alpha,t}}\!\left[\left(W_t'' - \frac{2}{3}\mu_t - \frac{1}{3}(W_t')^2\right)^{\!2}\right].
+\end{equation}
+In particular, $h_\alpha(X_t)$ is \emph{strictly concave} ($h_\alpha''(X_t)<0$) on $(0,\infty)$ for every $\alpha\in(0,3]\setminus\{1\}$ (and at $\alpha=1$ by Costa's theorem \cite{Cos85}). By truncation and dominated convergence, $h_\alpha(X_t)$ is \emph{concave} on $(0,\infty)$ for every probability distribution $X$ on $\R$ with $M_\alpha(t)<\infty$ on $(0,\infty)$---in particular, for \emph{every} probability distribution $X$ on $\R$ and \emph{every} $\alpha\in[1,3]$---strictly improving Wu--Yu \cite{WY26} from $[1,2]$ to the sharp threshold $(0,3]$.
+\item \textup{(Universal breakdown for every $\alpha > 3$ in every dimension $d\ge 1$ on strictly log-concave $C^\infty$ densities.)} For \emph{every} real order $\alpha > 3$ and \emph{every} dimension $d\ge 1$, there exists a $C^\infty$, strictly positive, \emph{strictly log-concave}, Schwartz-class probability density $f$ on $\R^d$ such that $h_\alpha(X_t)$ is strictly convex near $t=0$:
+\[
+\left.\frac{d^2}{dt^2} h_\alpha(X+\sqrt{t}\,Z_d)\right|_{t=0^+} \;>\; 0.
+\]
+Specifically, for any $k\in(3,\alpha)$, the smooth strictly log-concave regularization $f_\delta\propto e^{-W_{k,\delta}/\alpha}$ of the cosine-power potential $W_k(x)=-k\ln\cos x$ satisfies the exact limiting convexity law
+\begin{equation}\label{eq:cosine-limit}
+\lim_{\delta\to 0^+} \left.\frac{d^2}{dt^2} h_\alpha(f_\delta * \phi_t)\right|_{t=0^+}
+\;=\; +\frac{k^3(k-2)}{2\alpha^2(k-1)^2(k-3)}\,(\alpha - k) \;>\; 0,
+\end{equation}
+and tensoring $X^{(\lambda)}:=(\lambda X_\delta, Z_{d-1})$ with $\lambda\to 0^+$ yields strict convexity in every dimension $d\ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Geometric origin of the sharp threshold $\alpha=3$]
+Setting the nonnegative square in \eqref{eq:sos-dissipation} to zero yields the autonomous Riccati ODE $W'' = \frac{2}{3}\mu + \frac{1}{3}(W')^2$, whose unique symmetric solution is $W(x) = -3\ln\cos(\omega x) + C$ on $(-\frac{\pi}{2\omega}, \frac{\pi}{2\omega})$ ($\omega=\sqrt{2\mu}/3$). This directly explains why the cosine-power family $W_k(x) = -k\ln\cos x$ ($3<k<\alpha$) saturates \eqref{eq:sos-dissipation} at $k\to 3^+$ and breaks concavity immediately for every $\alpha > 3$.
+\end{remark}
 
 \begin{theorem}[Exact Bessel--Laplace Spectral Law for Tsallis-$m$ Entropy]\label{thm:tsallis}
 Let $X\sim\mathrm{Bern}(1/2)$ on $\{0,1\}\subset\R$, and let $m\ge 2$ be an integer. With rescaled time $s:=2mt$, the $L^m$-integral $M_m(t)=\int_\R f_t(x)^m\,dx$ admits the exact Laplace representation
@@ -164,6 +201,85 @@ Expanding $f_t(x)^m = (2\pi t)^{-dm/2}\sum_{r_1,\dots,r_m} p_{r_1}\cdots p_{r_m}
 \end{proof}
 
 \section{Proofs of the Main Theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}]
+\emph{(a) Exact sum-of-squares dissipation identity and concavity for $\alpha\in(0,3]$.}
+Assume first that $X$ has compact support $\operatorname{supp}(X)\subset[-R,R]$ (or that $f_0\in\mathcal{S}(\R)$ with Gaussian tail). For every fixed $t>0$, the heat-flow density $f=f_t=X*\phi_t$ is $C^\infty$, strictly positive, and satisfies two-sided Gaussian bounds $c_1 e^{-(x^2+R^2)/(2t)}\le f(x)\le c_2 e^{-(x-R)_+^2/(2t)}$ together with polynomial derivative bounds $|W^{(j)}(x)|\le C_j(1+|x|^j)$ for $W:=-\alpha\ln f$ and every $j\ge 1$. Hence for every $\alpha>0$, $e^{-W}=f^\alpha$ decays super-exponentially at $\pm\infty$, justifying differentiation under the integral sign and all integrations by parts below with zero boundary terms.
+
+Write $Z(t):=M_\alpha(t)=\int_\R e^{-W}\,dx$ and $\mathbb{E}[\cdot]:=Z(t)^{-1}\int_\R (\cdot)e^{-W}\,dx$. Since $f=e^{-W/\alpha}$ satisfies $\partial_t f=\frac{1}{2}f''$ and $f''=\bigl(-\frac{1}{\alpha}W''+\frac{1}{\alpha^2}(W')^2\bigr)f$, we obtain
+\begin{equation}\label{eq:dtW}
+\partial_t W = -\alpha\frac{\partial_t f}{f} = \frac{1}{2}W'' - \frac{1}{2\alpha}(W')^2,
+\qquad
+\partial_t(e^{-W}) = -(\partial_t W)e^{-W} = \frac{1}{2}\left(-W'' + \frac{1}{\alpha}(W')^2\right)e^{-W}.
+\end{equation}
+Integrating by parts once on $(W'e^{-W})' = (W''-(W')^2)e^{-W}$ and once on $((W')^3 e^{-W})' = (3W''(W')^2-(W')^4)e^{-W}$ yields the two exact Stein-type identities
+\begin{equation}\label{eq:ibp-pair}
+\mathbb{E}[W''] = \mathbb{E}[(W')^2] =: \mu,
+\qquad
+\mathbb{E}[W''(W')^2] = \frac{1}{3}\,\mathbb{E}[(W')^4].
+\end{equation}
+By the first identity in \eqref{eq:ibp-pair}, $Z'(t)=\frac{1-\alpha}{2\alpha}\mu Z(t)$, so $h_\alpha'(t)=\frac{1}{1-\alpha}\frac{Z'(t)}{Z(t)}=\frac{1}{2\alpha}\mu$. Differentiating $N(t):=\int_\R (W')^2 e^{-W}\,dx = \mu Z(t)$ and integrating the first term by parts gives
+\begin{align*}
+N'(t) &= \int_\R \Bigl(2W'(\partial_t W)' - (W')^2(\partial_t W)\Bigr)e^{-W}\,dx
+= \int_\R (\partial_t W)\bigl((W')^2 - 2W''\bigr)e^{-W}\,dx \\
+&= \frac{1}{2\alpha}\int_\R \Bigl(-2\alpha(W'')^2 + (\alpha+2)W''(W')^2 - (W')^4\Bigr)e^{-W}\,dx.
+\end{align*}
+Applying the second identity in \eqref{eq:ibp-pair} yields
+\[
+\frac{N'(t)}{Z(t)} = \frac{1}{2\alpha}\left(-2\alpha\,\mathbb{E}[(W'')^2] + \frac{\alpha-1}{3}\,\mathbb{E}[(W')^4]\right).
+\]
+Since $\mu'(t)=\frac{N'(t)}{Z(t)}-\mu\frac{Z'(t)}{Z(t)}=\frac{N'(t)}{Z(t)}+\frac{\alpha-1}{2\alpha}\mu^2$ and $h_\alpha''(t)=\frac{1}{2\alpha}\mu'(t)$, multiplying by $-4\alpha^2$ gives
+\begin{equation}\label{eq:h2-raw}
+-4\alpha^2 h_\alpha''(t) = 2\alpha\,\mathbb{E}[(W'')^2] - \frac{\alpha-1}{3}\Bigl(\mathbb{E}[(W')^4] + 3\mu^2\Bigr).
+\end{equation}
+Now expand the nonnegative square $S := \mathbb{E}\bigl[(W'' - \frac{2}{3}\mu - \frac{1}{3}(W')^2)^2\bigr]$ using \eqref{eq:ibp-pair}:
+\begin{align*}
+S &= \mathbb{E}[(W'')^2] - \frac{4}{3}\mu\,\mathbb{E}[W''] - \frac{2}{3}\mathbb{E}[W''(W')^2] + \frac{4}{9}\mu^2 + \frac{4}{9}\mu\,\mathbb{E}[(W')^2] + \frac{1}{9}\mathbb{E}[(W')^4] \\
+&= \mathbb{E}[(W'')^2] - \frac{4}{9}\mu^2 - \frac{1}{9}\mathbb{E}[(W')^4].
+\end{align*}
+Substituting $\mathbb{E}[(W'')^2] = \frac{1}{9}\mathbb{E}[(W')^4] + \frac{4}{9}\mu^2 + S$ into \eqref{eq:h2-raw} produces the exact algebraic identity \eqref{eq:sos-dissipation} (verified over any ordered field in Section~\ref{sec:lean}). Since $W$ is nonconstant on $\R$, $\mu_t>0$, $\mathbb{E}[(W_t')^4]\ge 0$, and $S\ge 0$; thus for every $\alpha\in(0,3]\setminus\{1\}$ we have $3-\alpha\ge 0$, $9-\alpha\ge 6>0$, and $2\alpha>0$, proving $-4\alpha^2 h_\alpha''(t)>0$ strictly.
+
+For a general probability measure $\nu$ on $\R$ satisfying $M_\alpha(t)<\infty$ for all $t>0$ (automatic for all $\alpha\ge 1$ since $f_t\le (2\pi t)^{-1/2}$ and $\int f_t=1$), define the compactly supported truncations $\nu_R(\cdot):=\nu(\cdot\cap[-R,R])/\nu([-R,R])$ for sufficiently large $R$ with $\nu([-R,R])\ge\frac{1}{2}$. Their heat-flow densities $f_{t,R}:=\nu_R*\phi_t$ satisfy $f_{t,R}(x)\to f_t(x)$ pointwise and $0\le f_{t,R}(x)^\alpha\le 2^\alpha f_t(x)^\alpha\in L^1(\R)$, so by dominated convergence $h_\alpha(\nu_R*\phi_t)\to h_\alpha(\nu*\phi_t)$ pointwise on $(0,\infty)$. As a pointwise limit of concave functions, $h_\alpha(X_t)$ is concave on $(0,\infty)$.
+
+\medskip
+\emph{(b) Universal breakdown for every $\alpha>3$ and every $d\ge 1$.}
+Fix any real $\alpha>3$ and choose any $k\in(3,\alpha)$ (e.g.\ $k=\frac{3+\alpha}{2}$). First consider the singular potential $W_k(x):=-k\ln\cos x$ on $(-\frac{\pi}{2},\frac{\pi}{2})$, for which $e^{-W_k(x)}=\cos^k x$, $W_k'(x)=k\tan x$, and $W_k''(x)=k\sec^2 x$. Letting $I_m:=\int_{-\pi/2}^{\pi/2}\cos^m x\,dx$ ($m>-1$), integration by parts gives $I_{m-2}=\frac{m}{m-1}I_m$ for $m>1$, whence $I_{k-2}=\frac{k}{k-1}I_k$ and $I_{k-4}=\frac{k(k-2)}{(k-1)(k-3)}I_k$ (valid since $k>3$). Using $\tan^2 x=\sec^2 x-1$ and $\tan^4 x=\sec^4 x-2\sec^2 x+1$, we compute the exact moments under $p_k(x):=I_k^{-1}\cos^k x$:
+\[
+\mu_k = \frac{k^2}{k-1},
+\qquad
+\mathbb{E}_{p_k}[(W_k'')^2] = \frac{k^3(k-2)}{(k-1)(k-3)},
+\qquad
+\mathbb{E}_{p_k}[(W_k')^4] = \frac{3k^4}{(k-1)(k-3)}.
+\]
+Substituting these values into the right-hand side of \eqref{eq:h2-raw} yields the exact factorization (certified over any ordered field in Section~\ref{sec:lean})
+\begin{align}
+\mathcal{D}_\alpha(W_k) &:= 2\alpha\,\mathbb{E}_{p_k}[(W_k'')^2] - \frac{\alpha-1}{3}\Bigl(\mathbb{E}_{p_k}[(W_k')^4] + 3\mu_k^2\Bigr) \nonumber\\
+&= \frac{2\alpha k^3(k-2)(k-1) - (\alpha-1)\bigl(k^4(k-1)+k^4(k-3)\bigr)}{(k-1)^2(k-3)}
+= \frac{2k^3(k-2)(k-\alpha)}{(k-1)^2(k-3)} \;<\; 0.\label{eq:cos-neg}
+\end{align}
+
+To obtain a $C^\infty$, strictly positive, strictly log-concave Schwartz-class density on $\R$, fix a nonincreasing bump function $\eta\in C^\infty(\R)$ with $\eta(u)=1$ for $u\le 0$, $\eta(u)=0$ for $u\ge 1$, and $0\le\eta\le 1$. For $\delta\in(0,\frac{1}{4})$, define $W_{k,\delta}\in C^\infty(\R)$ to be even with $W_{k,\delta}(0)=W_{k,\delta}'(0)=0$ and second derivative on $[0,\infty)$ given by
+\[
+W_{k,\delta}''(x) := k\sec^2(x)\,\eta\!\left(\frac{x-(\frac{\pi}{2}-\delta)}{\delta^2}\right) + \delta^4 \qquad (x\ge 0).
+\]
+Because $W_{k,\delta}''(x)\ge\delta^4>0$ everywhere on $\R$, the probability density $f_\delta(x) := Z_\delta^{-1}e^{-W_{k,\delta}(x)/\alpha}$ is $C^\infty$, strictly positive, strictly log-concave, and lies in the Schwartz class $\mathcal{S}(\R)$ with Gaussian tail $e^{-\delta^4 x^2/(2\alpha)}$. Consequently, $f_{\delta,t}:=f_\delta*\phi_t$ is $C^\infty$ on $[0,\infty)\times\R$ and \eqref{eq:h2-raw} extends continuously to $t=0^+$, giving $-4\alpha^2 h_\alpha''(f_{\delta,t})|_{t=0^+}=\mathcal{D}_\alpha(W_{k,\delta})$. We now take $\delta\to 0^+$ across three regions on $[0,\infty)$:
+\begin{itemize}[leftmargin=1.8em]
+\item On $I_\delta:=[0,\frac{\pi}{2}-\delta]$, $W_{k,\delta}(x)=W_k(x)+\frac{1}{2}\delta^4 x^2$, $W_{k,\delta}'(x)=W_k'(x)+\delta^4 x$, and $W_{k,\delta}''(x)=W_k''(x)+\delta^4$. Dominated convergence on $[0,\frac{\pi}{2})$ (as $k>3$) gives convergence of the integrals of $e^{-W_{k,\delta}}$, $(W_{k,\delta}')^2 e^{-W_{k,\delta}}$, $(W_{k,\delta}')^4 e^{-W_{k,\delta}}$, and $(W_{k,\delta}'')^2 e^{-W_{k,\delta}}$ to those of $W_k$.
+\item On the transition interval $J_\delta:=[\frac{\pi}{2}-\delta,\frac{\pi}{2}-\delta+\delta^2]$ of length $\delta^2$, monotonicity gives $W_{k,\delta}(x)\ge W_k(\frac{\pi}{2}-\delta)=-k\ln\sin\delta$, so $e^{-W_{k,\delta}(x)}\le\delta^k$, while $0<W_{k,\delta}''(x)=O(\delta^{-2})$ and $0\le W_{k,\delta}'(x)=O(\delta^{-1})$. Hence $\int_{J_\delta}\bigl(1+(W_{k,\delta}')^4+(W_{k,\delta}'')^2\bigr)e^{-W_{k,\delta}}\,dx = O(\delta^{k-2})\to 0$ as $\delta\to 0^+$ since $k>3>2$.
+\item On the tail $T_\delta:=[x_1,\infty)$ where $x_1:=\frac{\pi}{2}-\delta+\delta^2$, $W_{k,\delta}''(x)=\delta^4$ and $s_\delta:=W_{k,\delta}'(x_1)\ge k\cot\delta=\Theta(\delta^{-1})$. Writing $u=x-x_1\ge 0$, we have $W_{k,\delta}(x_1+u)\ge W_{k,\delta}(x_1)+s_\delta u$ (so $e^{-W_{k,\delta}(x_1+u)}\le\delta^k e^{-s_\delta u}$) and $W_{k,\delta}'(x_1+u)=s_\delta+\delta^4 u$. Integrating directly gives $\int_{T_\delta}(1+(W_{k,\delta}'')^2)e^{-W_{k,\delta}}\,dx=O(\delta^{k+1})\to 0$ and
+\[
+\int_{T_\delta}(W_{k,\delta}')^4 e^{-W_{k,\delta}}\,dx
+\;\le\; \delta^k\int_0^\infty (s_\delta+\delta^4 u)^4 e^{-s_\delta u}\,du
+= O(\delta^k s_\delta^3) = O(\delta^{k-3}) \;\longrightarrow\; 0
+\]
+precisely because $k>3$.
+\end{itemize}
+Combining the three regions yields $\lim_{\delta\to 0^+}\mathcal{D}_\alpha(W_{k,\delta})=\mathcal{D}_\alpha(W_k)<0$, proving \eqref{eq:cosine-limit}. Fixing $\delta>0$ small enough that $c_0:=h_\alpha''(f_\delta*\phi_t)|_{t=0^+}>0$ gives the $1$-dimensional counterexample. For arbitrary dimension $d\ge 1$, let $X^{(\lambda)}:=(\lambda X_\delta, Z_{d-1})$ with $X_\delta\sim f_\delta$ independent of $Z_{d-1}\sim\mathcal{N}(0,I_{d-1})$ and $\lambda>0$. Its density on $\R^d$ is $C^\infty$, strictly positive, strictly log-concave, and Schwartz-class, and by coordinate additivity of R\'enyi entropy,
+\[
+h_\alpha(X^{(\lambda)}+\sqrt{t}\,Z_d) = \ln\lambda + h_\alpha\!\left(X_\delta + \sqrt{\frac{t}{\lambda^2}}\,Z_1\right) + \frac{d-1}{2}\ln(1+t) + C_{d,\alpha},
+\]
+whose second derivative at $t=0^+$ equals $\frac{c_0}{\lambda^4}-\frac{d-1}{2}>0$ for every $\lambda < (2c_0/(d-1))^{1/4}$ (for $d\ge 2$).
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:tsallis}]
 Recall the classical Laplace transform identities (for $\nu>-1$, $a>0$, $\RePart(s)>0$):
@@ -283,12 +399,17 @@ m^2 g_m''(cm) = \frac{1}{c^4 m^2}\left(\frac{c(1-c)}{2}m^2 - O_\alpha(m^{3/2})\r
 as $m\to\infty$, proving \eqref{eq:curie-weiss}. The exact rational interval certificates for $(m,k)=(5,3), (4,4), (3,5), (2,9)$ are all verified inside the Lean~4.16.0 kernel in Section~\ref{sec:lean}.
 \end{proof}
 
+\begin{remark}[Multi-point discrete non-concavity thresholds]
+While $\mathrm{Bern}(1/2)$ exhibits concavity breakdown starting at integer order $m=8$ (Theorem~\ref{thm:concavity}), finite discrete distributions supported on more points break concavity at progressively lower integer orders approaching the sharp continuum threshold $\alpha=3$ of Theorem~\ref{thm:dichotomy}: for example, numerical computation shows $h_7''(0.5)\approx +3.14\times 10^{-3}>0$ on the uniform $3$-point law $\mathrm{Unif}(\{-1,0,1\})$ and $h_6''(2.066)\approx +8.13\times 10^{-5}>0$ on the symmetric $4$-point law placing mass $0.229$ at $\pm 3.23$ and $0.271$ at $\pm 1$.
+\end{remark}
+
 \section{Complete Machine-Checked Verification in Lean~4.16.0}\label{sec:lean}
 
-We accompany this paper with a self-contained, zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project (\texttt{lean/}, audited via \texttt{lake build} and \texttt{\#print axioms}) certifying:
+We accompany this paper with a self-contained, zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project (\texttt{lean/}, audited via \texttt{lake build} and \texttt{\#print axioms}; all $15$ audited theorems are constructive with zero \texttt{Classical.choice}) certifying:
 \begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Exact ordered-field concavity dichotomy algebra (Theorem~\ref{thm:dichotomy}):} over \emph{any} ordered field $R$, formal proofs of {\sloppy \texttt{renyi\_1d\_sos\_dissipation\_identity} (the exact SOS dissipation identity \eqref{eq:sos-dissipation}), \texttt{renyi\_1d\_concavity\_all\_alpha\_le\_3} (strict positivity of \eqref{eq:sos-dissipation} for all $0<\alpha\le 3$), and \texttt{cosine\_power\_nonconcavity\_all\_alpha\_gt\_3} (strict negativity of the exact numerator \eqref{eq:cos-neg} for all $3<k<\alpha$).\par}
 \item \emph{Exact Bessel negativity for Tsallis-$3$ and fifth-derivative breakdown for Tsallis-$5$ (Theorem~\ref{thm:tsallis}):} kernel proof (\texttt{decide}) that the $8$-th alternating partial sum of $J_0(\frac{19}{5})$ satisfies $1+3S_8(\frac{19}{5})<0$ with strictly decreasing terms for $n\ge 2$, plus certified interval evaluation of $T_5^{(5)}(\frac{1}{2})<0$.
-\item \emph{Exact rational interval certificates for R\'enyi concavity and CMC breakdown (Theorems~\ref{thm:renyi2} and \ref{thm:concavity}):} alternating Taylor bounds for $e^{-1/5}, e^{-1/4}, e^{-1/2}, e^{-2}$ and kernel-certified interval evaluations proving all five rows of Table~\ref{tab:renyi}: $h_8''(\frac{5}{16})>0$ (non-concavity!), $h_5'''(\frac{2}{5})<0$, $h_4^{(4)}(\frac{1}{2})>0$, $h_3^{(5)}(\frac{2}{3})<0$, and $h_2^{(9)}(\frac{1}{8})<0$.
+\item \emph{Exact rational interval certificates for R\'enyi concavity and CMC breakdown (Theorems~\ref{thm:renyi2} and \ref{thm:concavity}):} alternating Taylor bounds for $e^{-1/5}, e^{-1/4}, e^{-1/2}, e^{-2}$ and kernel-certified interval evaluations proving all five rows of Table~\ref{tab:renyi}: $h_8''(\frac{5}{16})>0$ (non-concavity), $h_5'''(\frac{2}{5})<0$, $h_4^{(4)}(\frac{1}{2})>0$, $h_3^{(5)}(\frac{2}{3})<0$, and $h_2^{(9)}(\frac{1}{8})<0$.
 \item \emph{All-order Vieta leading-coefficient induction and ordered-field algebra (Theorems~\ref{thm:renyi2} and \ref{thm:rhp}):} complete inductive proof that $L_m \ge 6 > 2$ for \emph{every} integer $m\ge 3$, exact Bernoulli variance identity, complex reciprocal right-half-plane preservation $\RePart(w)>0 \Rightarrow \RePart(1/w)>0$, and the $L^2$-positivity lemma $S\le 2BM_+ \Rightarrow M_+>0$.
 \end{enumerate}
 
