@@ -21,4 +21,8 @@ import RenyiCMC.SpectralAlgebra
 #print axioms RenyiCMC.OrdField.renyi_1d_sos_dissipation_identity
 #print axioms RenyiCMC.OrdField.renyi_1d_concavity_all_alpha_le_3
 #print axioms RenyiCMC.OrdField.cosine_power_nonconcavity_all_alpha_gt_3
+#print axioms RenyiCMC.OrdField.renyi_multivar_alpha_1_to_2_all_d
+#print axioms RenyiCMC.OrdField.renyi_multivar_dim1_to_4_alpha3_sos
+#print axioms RenyiCMC.OrdField.renyi_power_potential_high_d_limit
+#print axioms RenyiCMC.renyi_multivar_high_d_sos_poly_cert
 #print axioms RenyiCMC.bernoulli_tuple_variance_nat

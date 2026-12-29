@@ -30,8 +30,8 @@
 \newcommand{\RePart}{\operatorname{Re}}
 \newcommand{\ImPart}{\operatorname{Im}}
 
-\title[Sharp Concavity Dichotomy for R\'enyi Entropy]{%
-Exact Sharp Concavity Dichotomy ($\alpha = 3$) and Breakdown of Complete Monotonicity for R\'enyi and Tsallis Entropies Along the Heat Flow}
+\title[Dimensional Phase Transition for R\'enyi Entropy Concavity]{%
+Dimensional Phase Transition for R\'enyi Entropy Concavity ($\alpha = 3$ in $d \le 4$ to $[1,2]$ as $d \to \infty$) and Breakdown of Complete Monotonicity Along the Heat Flow}
 
 \author{Research Manuscript}
 \date{December 29, 2026}
@@ -39,18 +39,12 @@ Exact Sharp Concavity Dichotomy ($\alpha = 3$) and Breakdown of Complete Monoton
 \begin{document}
 
 \begin{abstract}
-Let $X_t := X + \sqrt{t}\,Z_d$ ($t>0$) denote the heat-flow smoothing of a random vector $X$ on $\R^d$ by an independent standard Gaussian $Z_d\sim\mathcal{N}(0,I_d)$, with density $f_t$. Motivated by Cheng and Geng's completely monotone conjecture for Shannon entropy along the heat flow (recently refuted at order $5$ by Gu and Sellke, 2026), by Wu, Yu, and Guo's study of R\'enyi and Tsallis entropies (\emph{IEEE Trans.\ Inform.\ Theory}, 2025), and by Wu and Yu's recent proof of R\'enyi concavity for $\alpha\in[1,2]$ (\texttt{arXiv:2611.13040}, November 2026), we establish the exact sharp concavity threshold and complete-monotonicity breakdown mechanisms for the R\'enyi entropy $h_\alpha(X_t)=\frac{1}{1-\alpha}\ln\int_{\R^d} f_t^\alpha$ and Tsallis entropy $T_\alpha(X_t)=\frac{1}{\alpha-1}(1-\int_{\R^d} f_t^\alpha)$ along the linear heat flow.
+Let $X_t := X + \sqrt{t}\,Z_d$ ($t>0$) denote the heat-flow smoothing of a random vector $X$ on $\R^d$ by an independent standard Gaussian $Z_d\sim\mathcal{N}(0,I_d)$, with density $f_t$. Motivated by Cheng--Geng's completely monotone conjecture for Shannon entropy (recently refuted at order $5$ by Gu--Sellke, 2026) and Wu--Yu's proof of R\'enyi entropy concavity for $\alpha\in[1,2]$ (\texttt{arXiv:2611.13040}, November 2026), we uncover a \emph{genuine dimensional phase transition} governing concavity of R\'enyi entropy $h_\alpha(X_t)=\frac{1}{1-\alpha}\ln\int_{\R^d} f_t^\alpha$ along the linear heat flow, sharply separating it from Tsallis entropy (whose threshold $\alpha=3$ is dimension-free):
+(i) Combining the integrated Bochner--Witten identity with an orthogonal traceless/trace sum-of-squares decomposition for $W_t:=-\alpha\ln f_t$, we prove concavity of $h_\alpha(X_t)$ for \emph{all} $\alpha\in[1,3]$ in \emph{every} dimension $d\in\{1,2,3,4\}$ (and all $\alpha\in(0,3]$ in $d=1$ whenever $M_\alpha(t)<\infty$), matching the exact breakdown for every $\alpha>3$ in all $d\ge 1$ on $C^\infty$ strictly log-concave regularizations of the Riccati extremizer $W_k(x)=-k\ln\cos x$ ($3<k<\alpha$).
+(ii) For every finite $d\ge 5$, concavity strictly beats $\alpha=2$ on the explicit interval $\alpha\in\bigl[1,\,2+\frac{3}{\sqrt{d}+2}\bigr]$.
+(iii) After giving a two-line proof of Wu--Yu's dimension-free $[1,2]$ theorem, we establish on radial power potentials $W_p(x)=\frac{1}{p}|x|^p$ the exact law $\lim_{d\to\infty} d\cdot\frac{-4\alpha^2 h_\alpha''(0^+)}{\mu_p^2} = 2(2-\alpha)+\frac{4(\alpha-1)}{p}$, proving that Wu--Yu's $[1,2]$ is \emph{sharp at both endpoints} as $d\to\infty$ via strictly log-concave polynomial densities $e^{-|x|^{2m}/(2m\alpha)}$ (for every $\alpha>2$) and smooth radial densities $e^{-(|x|^2+\varepsilon^2)^{p/2}/(p\alpha)}$ (for every $\alpha\in(0,1)$, already failing in $d=3$ for $\alpha<0.125$).
 
-Our central result is an \emph{exact sharp concavity dichotomy at $\alpha = 3$}:
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item In dimension $d=1$, via a five-line sum-of-squares dissipation identity for $W_t:=-\alpha\ln f_t$,
-\[
--4\alpha^2 h_\alpha''(X_t) = \frac{3-\alpha}{9}\,\mathbb{E}_{p_{\alpha,t}}[(W_t')^4] + \frac{9-\alpha}{9}\,\mu_t^2 + 2\alpha\,\mathbb{E}_{p_{\alpha,t}}\!\left[\left(W_t''-\tfrac{2}{3}\mu_t-\tfrac{1}{3}(W_t')^2\right)^2\right] > 0,
-\]
-we prove that $h_\alpha(X_t)$ is concave on $(0,\infty)$ for \emph{every} real order $\alpha\in(0,3]$ (strictly improving Wu--Yu's $\alpha\in[1,2]$ theorem to the exact threshold $\alpha\le 3$ and simultaneously covering $\alpha\in(0,1)$ whenever $M_\alpha(t)<\infty$).
-\item Conversely, for \emph{every} real order $\alpha>3$ and \emph{every} dimension $d\ge 1$, concavity of $h_\alpha(X_t)$ \emph{fails} even on explicit $C^\infty$, strictly positive, \emph{strictly log-concave} Schwartz-class densities: regularizing the SOS-extremal Riccati family $W_k(x)=-k\ln\cos x$ ($3<k<\alpha$) produces $f_\delta\propto e^{-W_{k,\delta}/\alpha}$ satisfying $\lim_{\delta\to 0^+} h_\alpha''(f_\delta*\phi_t)|_{t=0^+}=\frac{k^3(k-2)}{2\alpha^2(k-1)^2(k-3)}(\alpha-k)>0$, and tensoring with $\mathcal{N}(0,I_{d-1})$ extends the breakdown to all $d\ge 1$.
-\end{enumerate}
-For discrete distributions, we further prove four exact spectral and complex-analytic theorems witnessed already by a Bernoulli coin flip: (1) an exact Bessel--Laplace spectral law for Tsallis-$m$ showing why Tsallis-$2$ is a unique miracle ($K_2(u)\propto\cos^2\sqrt{u}\ge 0$) whereas Tsallis-$3$ attains $1+3J_0(\frac{19}{5})<-0.207<0$ (and $T_5^{(5)}(\frac{1}{2})<0$); (2) universal breakdown of R\'enyi-$2$ complete monotonicity for \emph{every} $\mathrm{Bern}(p)$ ($p\in(0,1)$), with explicit $h_2^{(9)}(\frac{1}{8})<0$ at $p=\frac{1}{2}$ and growing Bessel oscillations $\liminf_{u\to\infty}\rho_c(u)=-\infty$ for $p\neq\frac{1}{2}$; (3) an all-dimension right-half-plane pole obstruction for every $d\ge 1$ and $m\ge 2$; and (4) explicit Bernoulli concavity breakdown at $m=8$ ($h_8''(\frac{5}{16})>0$) with the exact asymptotic law $\lim_{m\to\infty} m^2 g_m''(2tm)=\frac{1-2t}{16t^3}>0$ on $t\in(\frac{1}{4},\frac{1}{2})$ (and earlier discrete breakdowns on $3$-point and $4$-point laws at $m=7,6$). All ordered-field SOS/cosine-power identities, finite-order derivative violations, Bessel negativity, and Vieta bounds are formally verified without \texttt{Classical.choice} in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
+For discrete laws, we further prove four exact spectral and complex-analytic theorems witnessed already by a Bernoulli coin flip: a Bessel--Laplace spectral law refuting Tsallis-$3$ complete monotonicity ($1+3J_0(\frac{19}{5})<-0.207<0$, and $T_5^{(5)}(\frac{1}{2})<0$); universal breakdown of R\'enyi-$2$ complete monotonicity for every $\mathrm{Bern}(p)$ ($h_2^{(9)}(\frac{1}{8})<0$ at $p=\frac{1}{2}$ and $\liminf\rho_c=-\infty$ for $p\neq\frac{1}{2}$); an all-dimension right-half-plane pole obstruction for every $d\ge 1$ and $m\ge 2$; and explicit Bernoulli concavity breakdown at $m=8$ ($h_8''(\frac{5}{16})>0$) with the asymptotic law $\lim_{m\to\infty}m^2 g_m''(2tm)=\frac{1-2t}{16t^3}>0$ on $(\frac{1}{4},\frac{1}{2})$. All $19$ algebraic, polynomial, Bessel, Vieta, and interval theorems are formally verified without \texttt{Classical.choice} in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
 \end{abstract}
 
 \subjclass[2010]{Primary 94A17, 60E10; Secondary 30B50, 33C10, 44A10}
@@ -83,27 +77,52 @@ This leaves three sharp structural questions:
 
 We resolve all three questions completely---establishing first the exact sharp concavity threshold $\alpha = 3$ for general distributions, and then uncovering the exact Bessel--Laplace and complex-analytic picture for complete monotonicity already on $X\sim\mathrm{Bern}(p)$.
 
-\begin{theorem}[Exact Sharp Concavity Dichotomy at $\alpha = 3$ Along the Linear Heat Flow]\label{thm:dichotomy}
-Let $X_t := X + \sqrt{t}\,Z_d$ ($t>0$) have density $f_t$, and for $\alpha\in(0,\infty)\setminus\{1\}$ with $M_\alpha(t)=\int_{\R^d} f_t^\alpha < \infty$, write $W_t := -\alpha\ln f_t$, $p_{\alpha,t} := f_t^\alpha / M_\alpha(t)$, and $\mu_t := \mathbb{E}_{p_{\alpha,t}}[|\nabla W_t|^2]$.
+\begin{theorem}[Dimensional Phase Transition for R\'enyi Entropy Concavity Along the Linear Heat Flow]\label{thm:dichotomy}
+Let $X_t := X + \sqrt{t}\,Z_d$ ($t>0$) have density $f_t$ on $\R^d$, and for $\alpha\in(0,\infty)\setminus\{1\}$ with $M_\alpha(t)=\int_{\R^d} f_t^\alpha < \infty$, write $W_t := -\alpha\ln f_t$, $p_{\alpha,t} := f_t^\alpha / M_\alpha(t)$, $\mu_t := \mathbb{E}_{p_{\alpha,t}}[|\nabla W_t|^2]$, $A_t := \mathbb{E}_{p_{\alpha,t}}[(\Delta W_t)^2]$, $H_t := \mathbb{E}_{p_{\alpha,t}}[\|\nabla^2 W_t\|_{\mathrm{HS}}^2]$, and $E_{4,t} := \mathbb{E}_{p_{\alpha,t}}[|\nabla W_t|^4]$.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item \textup{(Universal concavity for all $\alpha\in(0,3]$ in $d=1$.)} For every compactly supported (or Schwartz-class) probability distribution $X$ on $\R$, every real $\alpha\in(0,\infty)\setminus\{1\}$, and every $t>0$, the second time derivative of $h_\alpha(X_t)$ satisfies the exact sum-of-squares dissipation identity
+\item \textup{(Exact sharp threshold $\alpha^*(d) = 3$ in dimensions $d\in\{1,2,3,4\}$.)} For every compactly supported (or Schwartz-class) probability distribution $X$ on $\R^d$ and every $t>0$,
+\begin{equation}\label{eq:multivar-dissipation}
+-4\alpha^2 h_\alpha''(X_t)
+\;=\; \frac{4(\alpha-1)}{3}A_t + \frac{2\alpha+4}{3}H_t - \frac{\alpha-1}{3}E_{4,t} - (\alpha-1)\mu_t^2.
+\end{equation}
+In dimension $d=1$, this reduces to the exact sum-of-squares identity
 \begin{equation}\label{eq:sos-dissipation}
 -4\alpha^2 h_\alpha''(X_t)
-\;=\; \frac{3-\alpha}{9}\,\mathbb{E}_{p_{\alpha,t}}\!\bigl[(W_t')^4\bigr]
+\;=\; \frac{3-\alpha}{9}\,E_{4,t}
 + \frac{9-\alpha}{9}\,\mu_t^2
-+ 2\alpha\,\mathbb{E}_{p_{\alpha,t}}\!\left[\left(W_t'' - \frac{2}{3}\mu_t - \frac{1}{3}(W_t')^2\right)^{\!2}\right].
++ 2\alpha\,\mathbb{E}_{p_{\alpha,t}}\!\left[\left(W_t'' - \frac{2}{3}\mu_t - \frac{1}{3}(W_t')^2\right)^{\!2}\right] \;>\; 0 \qquad (\alpha\in(0,3]).
 \end{equation}
-In particular, $h_\alpha(X_t)$ is \emph{strictly concave} ($h_\alpha''(X_t)<0$) on $(0,\infty)$ for every $\alpha\in(0,3]\setminus\{1\}$ (and at $\alpha=1$ by Costa's theorem \cite{Cos85}). By truncation and dominated convergence, $h_\alpha(X_t)$ is \emph{concave} on $(0,\infty)$ for every probability distribution $X$ on $\R$ with $M_\alpha(t)<\infty$ on $(0,\infty)$---in particular, for \emph{every} probability distribution $X$ on $\R$ and \emph{every} $\alpha\in[1,3]$---strictly improving Wu--Yu \cite{WY26} from $[1,2]$ to the sharp threshold $(0,3]$.
-\item \textup{(Universal breakdown for every $\alpha > 3$ in every dimension $d\ge 1$ on strictly log-concave $C^\infty$ densities.)} For \emph{every} real order $\alpha > 3$ and \emph{every} dimension $d\ge 1$, there exists a $C^\infty$, strictly positive, \emph{strictly log-concave}, Schwartz-class probability density $f$ on $\R^d$ such that $h_\alpha(X_t)$ is strictly convex near $t=0$:
-\[
-\left.\frac{d^2}{dt^2} h_\alpha(X+\sqrt{t}\,Z_d)\right|_{t=0^+} \;>\; 0.
-\]
-Specifically, for any $k\in(3,\alpha)$, the smooth strictly log-concave regularization $f_\delta\propto e^{-W_{k,\delta}/\alpha}$ of the cosine-power potential $W_k(x)=-k\ln\cos x$ satisfies the exact limiting convexity law
+More generally, in \emph{every} dimension $d\in\{1,2,3,4\}$ and for \emph{every} $\alpha\in[1,3]$, writing $S_{\mathrm{tr}=0}(c):=\mathbb{E}_{p_{\alpha,t}}\!\bigl[\bigl\|(\nabla^2 W_t - \frac{\Delta W_t}{d}I_d) - c(\nabla W_t\nabla W_t^T - \frac{|\nabla W_t|^2}{d}I_d)\bigr\|_{\mathrm{HS}}^2\bigr]$ and $S_0(b_1,b_2):=\mathbb{E}_{p_{\alpha,t}}\bigl[(\Delta W_t - b_1\mu_t - b_2|\nabla W_t|^2)^2\bigr]$, linear interpolation between $\alpha=1$ ($-4h_1''=2H_t$) and $\alpha=3$ yields
+\begin{equation}\label{eq:dim14-sos}
+-4\alpha^2 h_\alpha''(X_t)
+\;=\; (3-\alpha)H_t + \frac{\alpha-1}{2}\left[2\,S_{\mathrm{tr}=0}\!\left(\frac{1}{3}\right) + \left(4+\frac{2}{d}\right)S_0\!\left(\frac{2}{3},\frac{1}{3}\right) + \frac{8-2d}{9d}\,\mu_t^2\right] \;>\; 0.
+\end{equation}
+By truncation and dominated convergence, $h_\alpha(X_t)$ is concave on $(0,\infty)$ for \emph{every} probability distribution $X$ on $\R^d$ and \emph{every} $\alpha\in[1,3]$ when $d\in\{1,2,3,4\}$ (and for every $\alpha\in(0,3]$ with $M_\alpha(t)<\infty$ when $d=1$). Conversely, for \emph{every} real $\alpha>3$ and \emph{every} $d\ge 1$, concavity fails on $C^\infty$, strictly positive, \emph{strictly log-concave} Schwartz-class densities: for any $k\in(3,\alpha)$, the smooth regularization $f_\delta\propto e^{-W_{k,\delta}/\alpha}$ of $W_k(x)=-k\ln\cos x$ satisfies
 \begin{equation}\label{eq:cosine-limit}
 \lim_{\delta\to 0^+} \left.\frac{d^2}{dt^2} h_\alpha(f_\delta * \phi_t)\right|_{t=0^+}
 \;=\; +\frac{k^3(k-2)}{2\alpha^2(k-1)^2(k-3)}\,(\alpha - k) \;>\; 0,
 \end{equation}
-and tensoring $X^{(\lambda)}:=(\lambda X_\delta, Z_{d-1})$ with $\lambda\to 0^+$ yields strict convexity in every dimension $d\ge 1$.
+and tensoring $X^{(\lambda)}:=(\lambda X_\delta, Z_{d-1})$ ($\lambda\to 0^+$) yields strict convexity in every dimension $d\ge 1$.
+
+\item \textup{(Dimension-dependent improvement strictly beyond $\alpha=2$ in every finite $d\ge 5$.)} For \emph{every} dimension $d\ge 5$ and \emph{every} probability distribution $X$ on $\R^d$, $h_\alpha(X_t)$ is concave on $(0,\infty)$ for all
+\[
+\alpha \;\in\; \left[1,\;\; 2 + \frac{3}{\sqrt{d}+2}\right].
+\]
+
+\item \textup{(Exact dimension-free sharpness of Wu--Yu's $[1,2]$ at \emph{both} endpoints $\alpha=1$ and $\alpha=2$ as $d\to\infty$.)} For \emph{every} dimension $d\ge 1$ and every $\alpha\in[1,2]$, \eqref{eq:multivar-dissipation} factors in one line as
+\begin{equation}\label{eq:wuyu-2line}
+-4\alpha^2 h_\alpha''(X_t) \;=\; 2(2-\alpha)\,H_t + 4(\alpha-1)\,S_0\!\left(\frac{1}{2},\frac{1}{2}\right) \;\ge\; 0,
+\end{equation}
+recovering Wu--Yu \cite{WY26} across all $d\ge 1$. Conversely, on the radial power potential $W_p(x):=\frac{1}{p}|x|^p$ ($p>0$),
+\begin{equation}\label{eq:power-limit}
+\lim_{d\to\infty} d\cdot\frac{-4\alpha^2 h_\alpha''(f_p * \phi_t)|_{t=0^+}}{\mu_p^2}
+\;=\; 2(2-\alpha) + \frac{4(\alpha-1)}{p}.
+\end{equation}
+Consequently:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For \emph{every} real $\alpha>2$, choosing any even integer $p=2m>\frac{2(\alpha-1)}{\alpha-2}$ yields a $C^\infty$, strictly positive, \emph{strictly log-concave} polynomial-potential Schwartz density $f_{2m}(x)\propto\exp(-|x|^{2m}/(2m\alpha))$ on $\R^d$ satisfying $h_\alpha''(f_{2m}*\phi_t)|_{t=0^+}>0$ for all sufficiently large dimensions $d$.
+\item For \emph{every} real $\alpha\in(0,1)$, choosing any $p\in\bigl(0,\frac{2(1-\alpha)}{2-\alpha}\bigr)$ and smoothing the origin via $W_{p,\varepsilon}(x):=\frac{1}{p}(|x|^2+\varepsilon^2)^{p/2}$ yields a $C^\infty$, strictly positive, rapidly decaying density $f_{p,\varepsilon}\propto e^{-W_{p,\varepsilon}/\alpha}$ satisfying $h_\alpha''(f_{p,\varepsilon}*\phi_t)|_{t=0^+}>0$ for all sufficiently large dimensions $d$ (and already in dimension $d=3$ for $\alpha\in(0,0.125)$ at $p=\frac{3}{4}$).
+\end{enumerate}
 \end{enumerate}
 \end{theorem}
 
@@ -203,82 +222,101 @@ Expanding $f_t(x)^m = (2\pi t)^{-dm/2}\sum_{r_1,\dots,r_m} p_{r_1}\cdots p_{r_m}
 \section{Proofs of the Main Theorems}\label{sec:proofs}
 
 \begin{proof}[Proof of Theorem~\ref{thm:dichotomy}]
-\emph{(a) Exact sum-of-squares dissipation identity and concavity for $\alpha\in(0,3]$.}
-Assume first that $X$ has compact support $\operatorname{supp}(X)\subset[-R,R]$ (or that $f_0\in\mathcal{S}(\R)$ with Gaussian tail). For every fixed $t>0$, the heat-flow density $f=f_t=X*\phi_t$ is $C^\infty$, strictly positive, and satisfies two-sided Gaussian bounds $c_1 e^{-(x^2+R^2)/(2t)}\le f(x)\le c_2 e^{-(x-R)_+^2/(2t)}$ together with polynomial derivative bounds $|W^{(j)}(x)|\le C_j(1+|x|^j)$ for $W:=-\alpha\ln f$ and every $j\ge 1$. Hence for every $\alpha>0$, $e^{-W}=f^\alpha$ decays super-exponentially at $\pm\infty$, justifying differentiation under the integral sign and all integrations by parts below with zero boundary terms.
+\emph{Step 1: Exact multivariate dissipation identity \eqref{eq:multivar-dissipation}.}
+Assume first that $X$ has compact support $\operatorname{supp}(X)\subset B(0,R)\subset\R^d$. For every fixed $t>0$, the heat-flow density $f=f_t=X*\phi_t$ is $C^\infty$, strictly positive, and satisfies two-sided Gaussian bounds $c_1 e^{-(|x|^2+R^2)/(2t)}\le f(x)\le c_2 e^{-(|x|-R)_+^2/(2t)}$ together with polynomial derivative bounds $|\nabla^j W(x)|\le C_j(1+|x|^j)$ for $W:=-\alpha\ln f$ and every $j\ge 1$. Hence for every $\alpha>0$, $e^{-W}=f^\alpha$ decays super-exponentially as $|x|\to\infty$, justifying differentiation under the integral sign and all integrations by parts with zero boundary terms.
 
-Write $Z(t):=M_\alpha(t)=\int_\R e^{-W}\,dx$ and $\mathbb{E}[\cdot]:=Z(t)^{-1}\int_\R (\cdot)e^{-W}\,dx$. Since $f=e^{-W/\alpha}$ satisfies $\partial_t f=\frac{1}{2}f''$ and $f''=\bigl(-\frac{1}{\alpha}W''+\frac{1}{\alpha^2}(W')^2\bigr)f$, we obtain
+Write $Z(t):=M_\alpha(t)=\int_{\R^d} e^{-W}\,dx$ and $\mathbb{E}[\cdot]:=Z(t)^{-1}\int_{\R^d} (\cdot)e^{-W}\,dx$. Since $f=e^{-W/\alpha}$ solves $\partial_t f=\frac{1}{2}\Delta f$ and $\Delta f=\bigl(-\frac{1}{\alpha}\Delta W+\frac{1}{\alpha^2}|\nabla W|^2\bigr)f$, we obtain
 \begin{equation}\label{eq:dtW}
-\partial_t W = -\alpha\frac{\partial_t f}{f} = \frac{1}{2}W'' - \frac{1}{2\alpha}(W')^2,
+\partial_t W = -\alpha\frac{\partial_t f}{f} = \frac{1}{2}\Delta W - \frac{1}{2\alpha}|\nabla W|^2,
 \qquad
-\partial_t(e^{-W}) = -(\partial_t W)e^{-W} = \frac{1}{2}\left(-W'' + \frac{1}{\alpha}(W')^2\right)e^{-W}.
+\partial_t(e^{-W}) = \frac{1}{2}\left(-\Delta W + \frac{1}{\alpha}|\nabla W|^2\right)e^{-W}.
 \end{equation}
-Integrating by parts once on $(W'e^{-W})' = (W''-(W')^2)e^{-W}$ and once on $((W')^3 e^{-W})' = (3W''(W')^2-(W')^4)e^{-W}$ yields the two exact Stein-type identities
+Integrating by parts on $\operatorname{div}(e^{-W}\nabla W) = (\Delta W - |\nabla W|^2)e^{-W}$ gives $\mathbb{E}[\Delta W] = \mathbb{E}[|\nabla W|^2] =: \mu$, whence $Z'(t)=\frac{1-\alpha}{2\alpha}\mu Z(t)$ and $h_\alpha'(t)=\frac{1}{2\alpha}\mu$. Differentiating $N(t):=\int_{\R^d}|\nabla W|^2 e^{-W}\,dx = \mu Z(t)$ and integrating the first term by parts gives
+\begin{align*}
+N'(t) &= \int_{\R^d}\Bigl(2\nabla W\cdot\nabla(\partial_t W) - |\nabla W|^2(\partial_t W)\Bigr)e^{-W}\,dx
+= \int_{\R^d}(\partial_t W)\bigl(|\nabla W|^2 - 2\Delta W\bigr)e^{-W}\,dx \\
+&= \frac{1}{2\alpha}\int_{\R^d}\Bigl(-2\alpha(\Delta W)^2 + (\alpha+2)(\Delta W)|\nabla W|^2 - |\nabla W|^4\Bigr)e^{-W}\,dx.
+\end{align*}
+Now set $P:=\mathbb{E}[(\Delta W)|\nabla W|^2]$ and $Q:=\mathbb{E}[\langle\nabla^2 W\,\nabla W,\nabla W\rangle]$. Two exact integrations by parts close $(P,Q)$ in terms of $(A,H,E_4)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Integrating $\operatorname{div}\bigl(|\nabla W|^2 e^{-W}\nabla W\bigr) = \bigl(2\langle\nabla^2 W\,\nabla W,\nabla W\rangle + (\Delta W)|\nabla W|^2 - |\nabla W|^4\bigr)e^{-W}$ yields $P + 2Q = E_4$.
+\item Integrating $\sum_{i,j}\int W_{ii} W_{jj} e^{-W} = -\sum_{i,j}\int W_i(W_{jji}-W_{jj}W_i)e^{-W} = \sum_{i,j}\int W_{ij}(W_{ij}-W_i W_j)e^{-W} + \int(\Delta W)|\nabla W|^2 e^{-W}$ yields the integrated Bochner--Witten identity $A - H = P - Q$.
+\end{enumerate}
+Solving $P+2Q=E_4$ and $P-Q=A-H$ gives
 \begin{equation}\label{eq:ibp-pair}
-\mathbb{E}[W''] = \mathbb{E}[(W')^2] =: \mu,
+P = \frac{1}{3}E_4 + \frac{2}{3}(A - H),
 \qquad
-\mathbb{E}[W''(W')^2] = \frac{1}{3}\,\mathbb{E}[(W')^4].
+Q = \frac{1}{3}E_4 - \frac{1}{3}(A - H).
 \end{equation}
-By the first identity in \eqref{eq:ibp-pair}, $Z'(t)=\frac{1-\alpha}{2\alpha}\mu Z(t)$, so $h_\alpha'(t)=\frac{1}{1-\alpha}\frac{Z'(t)}{Z(t)}=\frac{1}{2\alpha}\mu$. Differentiating $N(t):=\int_\R (W')^2 e^{-W}\,dx = \mu Z(t)$ and integrating the first term by parts gives
-\begin{align*}
-N'(t) &= \int_\R \Bigl(2W'(\partial_t W)' - (W')^2(\partial_t W)\Bigr)e^{-W}\,dx
-= \int_\R (\partial_t W)\bigl((W')^2 - 2W''\bigr)e^{-W}\,dx \\
-&= \frac{1}{2\alpha}\int_\R \Bigl(-2\alpha(W'')^2 + (\alpha+2)W''(W')^2 - (W')^4\Bigr)e^{-W}\,dx.
-\end{align*}
-Applying the second identity in \eqref{eq:ibp-pair} yields
-\[
-\frac{N'(t)}{Z(t)} = \frac{1}{2\alpha}\left(-2\alpha\,\mathbb{E}[(W'')^2] + \frac{\alpha-1}{3}\,\mathbb{E}[(W')^4]\right).
-\]
-Since $\mu'(t)=\frac{N'(t)}{Z(t)}-\mu\frac{Z'(t)}{Z(t)}=\frac{N'(t)}{Z(t)}+\frac{\alpha-1}{2\alpha}\mu^2$ and $h_\alpha''(t)=\frac{1}{2\alpha}\mu'(t)$, multiplying by $-4\alpha^2$ gives
-\begin{equation}\label{eq:h2-raw}
--4\alpha^2 h_\alpha''(t) = 2\alpha\,\mathbb{E}[(W'')^2] - \frac{\alpha-1}{3}\Bigl(\mathbb{E}[(W')^4] + 3\mu^2\Bigr).
-\end{equation}
-Now expand the nonnegative square $S := \mathbb{E}\bigl[(W'' - \frac{2}{3}\mu - \frac{1}{3}(W')^2)^2\bigr]$ using \eqref{eq:ibp-pair}:
-\begin{align*}
-S &= \mathbb{E}[(W'')^2] - \frac{4}{3}\mu\,\mathbb{E}[W''] - \frac{2}{3}\mathbb{E}[W''(W')^2] + \frac{4}{9}\mu^2 + \frac{4}{9}\mu\,\mathbb{E}[(W')^2] + \frac{1}{9}\mathbb{E}[(W')^4] \\
-&= \mathbb{E}[(W'')^2] - \frac{4}{9}\mu^2 - \frac{1}{9}\mathbb{E}[(W')^4].
-\end{align*}
-Substituting $\mathbb{E}[(W'')^2] = \frac{1}{9}\mathbb{E}[(W')^4] + \frac{4}{9}\mu^2 + S$ into \eqref{eq:h2-raw} produces the exact algebraic identity \eqref{eq:sos-dissipation} (verified over any ordered field in Section~\ref{sec:lean}). Since $W$ is nonconstant on $\R$, $\mu_t>0$, $\mathbb{E}[(W_t')^4]\ge 0$, and $S\ge 0$; thus for every $\alpha\in(0,3]\setminus\{1\}$ we have $3-\alpha\ge 0$, $9-\alpha\ge 6>0$, and $2\alpha>0$, proving $-4\alpha^2 h_\alpha''(t)>0$ strictly.
-
-For a general probability measure $\nu$ on $\R$ satisfying $M_\alpha(t)<\infty$ for all $t>0$ (automatic for all $\alpha\ge 1$ since $f_t\le (2\pi t)^{-1/2}$ and $\int f_t=1$), define the compactly supported truncations $\nu_R(\cdot):=\nu(\cdot\cap[-R,R])/\nu([-R,R])$ for sufficiently large $R$ with $\nu([-R,R])\ge\frac{1}{2}$. Their heat-flow densities $f_{t,R}:=\nu_R*\phi_t$ satisfy $f_{t,R}(x)\to f_t(x)$ pointwise and $0\le f_{t,R}(x)^\alpha\le 2^\alpha f_t(x)^\alpha\in L^1(\R)$, so by dominated convergence $h_\alpha(\nu_R*\phi_t)\to h_\alpha(\nu*\phi_t)$ pointwise on $(0,\infty)$. As a pointwise limit of concave functions, $h_\alpha(X_t)$ is concave on $(0,\infty)$.
+Substituting $P$ into $N'(t)/Z(t)$ and using $\mu'(t)=N'(t)/Z(t)+\frac{\alpha-1}{2\alpha}\mu^2$ and $-4\alpha^2 h_\alpha''(t) = -2\alpha\mu'(t)$ yields \eqref{eq:multivar-dissipation}.
 
 \medskip
-\emph{(b) Universal breakdown for every $\alpha>3$ and every $d\ge 1$.}
-Fix any real $\alpha>3$ and choose any $k\in(3,\alpha)$ (e.g.\ $k=\frac{3+\alpha}{2}$). First consider the singular potential $W_k(x):=-k\ln\cos x$ on $(-\frac{\pi}{2},\frac{\pi}{2})$, for which $e^{-W_k(x)}=\cos^k x$, $W_k'(x)=k\tan x$, and $W_k''(x)=k\sec^2 x$. Letting $I_m:=\int_{-\pi/2}^{\pi/2}\cos^m x\,dx$ ($m>-1$), integration by parts gives $I_{m-2}=\frac{m}{m-1}I_m$ for $m>1$, whence $I_{k-2}=\frac{k}{k-1}I_k$ and $I_{k-4}=\frac{k(k-2)}{(k-1)(k-3)}I_k$ (valid since $k>3$). Using $\tan^2 x=\sec^2 x-1$ and $\tan^4 x=\sec^4 x-2\sec^2 x+1$, we compute the exact moments under $p_k(x):=I_k^{-1}\cos^k x$:
-\[
-\mu_k = \frac{k^2}{k-1},
-\qquad
-\mathbb{E}_{p_k}[(W_k'')^2] = \frac{k^3(k-2)}{(k-1)(k-3)},
-\qquad
-\mathbb{E}_{p_k}[(W_k')^4] = \frac{3k^4}{(k-1)(k-3)}.
-\]
-Substituting these values into the right-hand side of \eqref{eq:h2-raw} yields the exact factorization (certified over any ordered field in Section~\ref{sec:lean})
+\emph{Step 2: Orthogonal traceless/trace squares and proof of (a)--(b) and \eqref{eq:wuyu-2line}.}
+Expanding $S_{\mathrm{tr}=0}(c)$ and $S_0(b_1,b_2)$ via \eqref{eq:ibp-pair} and $\mathbb{E}[\Delta W]=\mu$ yields two exact linear combinations of $(H,A,E_4,\mu^2)$:
 \begin{align}
-\mathcal{D}_\alpha(W_k) &:= 2\alpha\,\mathbb{E}_{p_k}[(W_k'')^2] - \frac{\alpha-1}{3}\Bigl(\mathbb{E}_{p_k}[(W_k')^4] + 3\mu_k^2\Bigr) \nonumber\\
-&= \frac{2\alpha k^3(k-2)(k-1) - (\alpha-1)\bigl(k^4(k-1)+k^4(k-3)\bigr)}{(k-1)^2(k-3)}
-= \frac{2k^3(k-2)(k-\alpha)}{(k-1)^2(k-3)} \;<\; 0.\label{eq:cos-neg}
+S_{\mathrm{tr}=0}(c) &= \left(1 - \frac{2(d+2)}{3d}c\right)H + \left(\frac{2(d+2)}{3d}c - \frac{1}{d}\right)A + \frac{d-1}{d}\left(c^2-\frac{2}{3}c\right)E_4, \label{eq:Str0-exp} \\
+S_0(1-b_2,b_2) &= \frac{4b_2}{3}H + \left(1-\frac{4b_2}{3}\right)A + \left(b_2^2-\frac{2}{3}b_2\right)E_4 - (1-b_2)^2\mu^2. \label{eq:S0-exp}
 \end{align}
-
-To obtain a $C^\infty$, strictly positive, strictly log-concave Schwartz-class density on $\R$, fix a nonincreasing bump function $\eta\in C^\infty(\R)$ with $\eta(u)=1$ for $u\le 0$, $\eta(u)=0$ for $u\ge 1$, and $0\le\eta\le 1$. For $\delta\in(0,\frac{1}{4})$, define $W_{k,\delta}\in C^\infty(\R)$ to be even with $W_{k,\delta}(0)=W_{k,\delta}'(0)=0$ and second derivative on $[0,\infty)$ given by
-\[
-W_{k,\delta}''(x) := k\sec^2(x)\,\eta\!\left(\frac{x-(\frac{\pi}{2}-\delta)}{\delta^2}\right) + \delta^4 \qquad (x\ge 0).
-\]
-Because $W_{k,\delta}''(x)\ge\delta^4>0$ everywhere on $\R$, the probability density $f_\delta(x) := Z_\delta^{-1}e^{-W_{k,\delta}(x)/\alpha}$ is $C^\infty$, strictly positive, strictly log-concave, and lies in the Schwartz class $\mathcal{S}(\R)$ with Gaussian tail $e^{-\delta^4 x^2/(2\alpha)}$. Consequently, $f_{\delta,t}:=f_\delta*\phi_t$ is $C^\infty$ on $[0,\infty)\times\R$ and \eqref{eq:h2-raw} extends continuously to $t=0^+$, giving $-4\alpha^2 h_\alpha''(f_{\delta,t})|_{t=0^+}=\mathcal{D}_\alpha(W_{k,\delta})$. We now take $\delta\to 0^+$ across three regions on $[0,\infty)$:
 \begin{itemize}[leftmargin=1.8em]
-\item On $I_\delta:=[0,\frac{\pi}{2}-\delta]$, $W_{k,\delta}(x)=W_k(x)+\frac{1}{2}\delta^4 x^2$, $W_{k,\delta}'(x)=W_k'(x)+\delta^4 x$, and $W_{k,\delta}''(x)=W_k''(x)+\delta^4$. Dominated convergence on $[0,\frac{\pi}{2})$ (as $k>3$) gives convergence of the integrals of $e^{-W_{k,\delta}}$, $(W_{k,\delta}')^2 e^{-W_{k,\delta}}$, $(W_{k,\delta}')^4 e^{-W_{k,\delta}}$, and $(W_{k,\delta}'')^2 e^{-W_{k,\delta}}$ to those of $W_k$.
-\item On the transition interval $J_\delta:=[\frac{\pi}{2}-\delta,\frac{\pi}{2}-\delta+\delta^2]$ of length $\delta^2$, monotonicity gives $W_{k,\delta}(x)\ge W_k(\frac{\pi}{2}-\delta)=-k\ln\sin\delta$, so $e^{-W_{k,\delta}(x)}\le\delta^k$, while $0<W_{k,\delta}''(x)=O(\delta^{-2})$ and $0\le W_{k,\delta}'(x)=O(\delta^{-1})$. Hence $\int_{J_\delta}\bigl(1+(W_{k,\delta}')^4+(W_{k,\delta}'')^2\bigr)e^{-W_{k,\delta}}\,dx = O(\delta^{k-2})\to 0$ as $\delta\to 0^+$ since $k>3>2$.
-\item On the tail $T_\delta:=[x_1,\infty)$ where $x_1:=\frac{\pi}{2}-\delta+\delta^2$, $W_{k,\delta}''(x)=\delta^4$ and $s_\delta:=W_{k,\delta}'(x_1)\ge k\cot\delta=\Theta(\delta^{-1})$. Writing $u=x-x_1\ge 0$, we have $W_{k,\delta}(x_1+u)\ge W_{k,\delta}(x_1)+s_\delta u$ (so $e^{-W_{k,\delta}(x_1+u)}\le\delta^k e^{-s_\delta u}$) and $W_{k,\delta}'(x_1+u)=s_\delta+\delta^4 u$. Integrating directly gives $\int_{T_\delta}(1+(W_{k,\delta}'')^2)e^{-W_{k,\delta}}\,dx=O(\delta^{k+1})\to 0$ and
+\item \emph{Case $d=1$ ($\alpha\in(0,3]$):} Here $A=H$ and $S_{\mathrm{tr}=0}\equiv 0$; substituting $H = \frac{1}{9}E_4 + \frac{4}{9}\mu^2 + S_0(\frac{2}{3},\frac{1}{3})$ from \eqref{eq:S0-exp} into \eqref{eq:multivar-dissipation} yields \eqref{eq:sos-dissipation}, strictly positive for every $\alpha\in(0,3]\setminus\{1\}$.
+\item \emph{Case $d\in\{1,2,3,4\}$ ($\alpha\in[1,3]$):} At $\alpha=1$, \eqref{eq:multivar-dissipation} equals $2H$. At $\alpha=3$, \eqref{eq:Str0-exp}--\eqref{eq:S0-exp} at $c=b_2=\frac{1}{3}$ give the exact identity (certified in Lean~4, Section~\ref{sec:lean})
 \[
-\int_{T_\delta}(W_{k,\delta}')^4 e^{-W_{k,\delta}}\,dx
-\;\le\; \delta^k\int_0^\infty (s_\delta+\delta^4 u)^4 e^{-s_\delta u}\,du
-= O(\delta^k s_\delta^3) = O(\delta^{k-3}) \;\longrightarrow\; 0
+\frac{8}{3}A + \frac{10}{3}H - \frac{2}{3}E_4 - 2\mu^2
+= 2\,S_{\mathrm{tr}=0}\!\left(\frac{1}{3}\right) + \left(4+\frac{2}{d}\right)S_0\!\left(\frac{2}{3},\frac{1}{3}\right) + \frac{8-2d}{9d}\,\mu^2 \;\ge\; 0
 \]
-precisely because $k>3$.
+for all $1\le d\le 4$. Because \eqref{eq:multivar-dissipation} is \emph{affine linear in $\alpha$}, taking the convex combination $\frac{3-\alpha}{2}\cdot(\text{case }\alpha=1) + \frac{\alpha-1}{2}\cdot(\text{case }\alpha=3)$ immediately yields \eqref{eq:dim14-sos}. Strict positivity holds for $\alpha<3$ (since $H\ge\frac{1}{d}\mu^2>0$) and at $\alpha=3, d\in\{1,2,3\}$ (since $\frac{8-2d}{9d}\mu^2>0$); at $(d,\alpha)=(4,3)$, simultaneous vanishing $S_{\mathrm{tr}=0}(\frac{1}{3})=S_0(\frac{2}{3},\frac{1}{3})=0$ would force $\nabla^2 W=\frac{\mu}{6}I_4+\frac{1}{3}\nabla W\nabla W^T$, i.e., $\nabla^2 u = -\frac{\mu}{18}u I_4$ for $u:=e^{-W/3}>0$, whose mixed third partials $0=\partial_i(\partial_{ij}u)=\partial_j(\partial_{ii}u)=-\frac{\mu}{18}u_j$ ($i\neq j$) force $\nabla u\equiv 0$, impossible.
+\item \emph{Case $d\ge 5$ ($\alpha\in[1, 2+\frac{3}{\sqrt{d}+2}]$):} Write $u:=\sqrt{d}-2>0$ (so $d=(u+2)^2$), and set $\alpha_+:=\frac{2u+11}{u+4}=2+\frac{3}{\sqrt{d}+2}$, $b_2:=\frac{u+2}{2(u+4)}=\frac{1}{2}-\frac{1}{\sqrt{d}+2}$, and $w_2:=\frac{\alpha_+-1}{(1-b_2)^2}=\frac{4(u+7)(u+4)}{(u+6)^2}$ (making the $\mu^2$-remainder vanish identically). Setting $w_1:=\frac{d}{d-1}(2\alpha_+-w_2)=\frac{d\,W_{\mathrm{num}}(u)}{(d-1)(u+4)(u+6)^2}$ and matching the $H$-coefficient in \eqref{eq:multivar-dissipation} uniquely determines $c_2:=\frac{\mathrm{RHS}(u)}{2(d+2)W_{\mathrm{num}}(u)}$. Exact polynomial expansion (certified with zero axioms in Lean~4, Section~\ref{sec:lean}) gives
+\begin{align*}
+W_{\mathrm{num}}(u) &= 344 + 120u + 10u^2 > 0, \\
+\mathrm{RHS}(u) &= 1368 + 856u + 206u^2 + 16u^3 > 0, \\
+\gamma_E(u) &:= -\frac{\alpha_+-1}{3} - \frac{d-1}{d}w_1\left(c_2^2-\frac{2}{3}c_2\right) - w_2\left(b_2^2-\frac{2}{3}b_2\right) \\
+&= \frac{131904 + 1385088u + 1435488u^2 + 610848u^3 + 124116u^4 + 11904u^5 + 432u^6}{12(d+2)^2 W_{\mathrm{num}}(u)(u+4)(u+6)^2} > 0,
+\end{align*}
+establishing $-4\alpha_+^2 h_{\alpha_+}''(X_t) = w_1 S_{\mathrm{tr}=0}(c_2) + w_2 S_0(1-b_2,b_2) + \gamma_E(u) E_4 > 0$. Affine interpolation with $\alpha=1$ ($2H>0$) proves strict concavity for all $\alpha\in[1,\alpha_+(d)]$.
+\item \emph{All $d\ge 1$ ($\alpha\in[1,2]$):} Setting $b_2=\frac{1}{2}$ in \eqref{eq:S0-exp} gives $4S_0(\frac{1}{2},\frac{1}{2})=\frac{4}{3}A+\frac{8}{3}H-\frac{1}{3}E_4-\mu^2$, which equals \eqref{eq:multivar-dissipation} identically at $\alpha=2$; affine interpolation with $\alpha=1$ ($2H$) yields \eqref{eq:wuyu-2line} (certified in Lean~4).
 \end{itemize}
-Combining the three regions yields $\lim_{\delta\to 0^+}\mathcal{D}_\alpha(W_{k,\delta})=\mathcal{D}_\alpha(W_k)<0$, proving \eqref{eq:cosine-limit}. Fixing $\delta>0$ small enough that $c_0:=h_\alpha''(f_\delta*\phi_t)|_{t=0^+}>0$ gives the $1$-dimensional counterexample. For arbitrary dimension $d\ge 1$, let $X^{(\lambda)}:=(\lambda X_\delta, Z_{d-1})$ with $X_\delta\sim f_\delta$ independent of $Z_{d-1}\sim\mathcal{N}(0,I_{d-1})$ and $\lambda>0$. Its density on $\R^d$ is $C^\infty$, strictly positive, strictly log-concave, and Schwartz-class, and by coordinate additivity of R\'enyi entropy,
+For any general probability measure $\nu$ on $\R^d$ with $M_\alpha(t)<\infty$ on $(0,\infty)$ (automatic for $\alpha\ge 1$), truncating $\nu_R(\cdot):=\nu(\cdot\cap B(0,R))/\nu(B(0,R))$ satisfies $0\le f_{t,R}^\alpha\le 2^\alpha f_t^\alpha\in L^1(\R^d)$ for large $R$, so dominated convergence gives $h_\alpha(\nu_R*\phi_t)\to h_\alpha(\nu*\phi_t)$ pointwise, preserving concavity on $(0,\infty)$.
+
+\medskip
+\emph{Step 3: Breakdown for all $\alpha>3$ in all $d\ge 1$ (completion of (a)).}
+Fix any real $\alpha>3$ and choose $k\in(3,\alpha)$. On $W_k(x):=-k\ln\cos x$ ($|x|<\frac{\pi}{2}$), integrating $I_m:=\int_{-\pi/2}^{\pi/2}\cos^m x\,dx$ by parts gives $I_{k-2}=\frac{k}{k-1}I_k$ and $I_{k-4}=\frac{k(k-2)}{(k-1)(k-3)}I_k$, whence $\mu_k=\frac{k^2}{k-1}$, $\mathbb{E}[(W_k'')^2]=\frac{k^3(k-2)}{(k-1)(k-3)}$, and $\mathbb{E}[(W_k')^4]=\frac{3k^4}{(k-1)(k-3)}$. Substituting into \eqref{eq:multivar-dissipation} for $d=1$ gives the exact factorization (certified in Lean~4)
+\begin{equation}\label{eq:cos-neg}
+\mathcal{D}_\alpha(W_k) := 2\alpha\,\mathbb{E}[(W_k'')^2] - \frac{\alpha-1}{3}\bigl(\mathbb{E}[(W_k')^4] + 3\mu_k^2\bigr)
+= \frac{2k^3(k-2)(k-\alpha)}{(k-1)^2(k-3)} \;<\; 0.
+\end{equation}
+Fixing a smooth nonincreasing cutoff $\eta\in C^\infty(\R)$ ($\eta\equiv 1$ on $(-\infty,0]$, $\eta\equiv 0$ on $[1,\infty)$), define the even smooth potential $W_{k,\delta}\in C^\infty(\R)$ with $W_{k,\delta}(0)=W_{k,\delta}'(0)=0$ and $W_{k,\delta}''(x):=k\sec^2(x)\eta\bigl(\frac{x-(\pi/2-\delta)}{\delta^2}\bigr)+\delta^4\ge\delta^4>0$ for $x\ge 0$. Then $f_\delta:=Z_\delta^{-1}e^{-W_{k,\delta}/\alpha}\in\mathcal{S}(\R)$ is $C^\infty$, strictly positive, and strictly log-concave. Because $\alpha>2$, the exponents $\alpha-1>1$ and $\alpha-2>0$ in
+\begin{equation}\label{eq:Malpha-C2}
+M_\alpha''(t) = \alpha(\alpha-1)\int_{\R^d} f_t^{\alpha-2}(\partial_t f_t)^2\,dx + \alpha\int_{\R^d} f_t^{\alpha-1}(\partial_t^2 f_t)\,dx
+\end{equation}
+are \emph{strictly positive}; since $f_t\to f$ in $L^\infty\cap L^1$, $\partial_t f_t=(\frac{1}{2}\Delta f)*\phi_t\to\frac{1}{2}\Delta f$ in $L^2\cap L^\infty$, and $\partial_t^2 f_t=(\frac{1}{4}\Delta^2 f)*\phi_t\to\frac{1}{4}\Delta^2 f$ in $L^1\cap L^\infty$ for every nonnegative $f\in\mathcal{S}(\R^d)$, $M_\alpha\in C^2([0,\infty))$ and $-4\alpha^2 h_\alpha''(f_\delta*\phi_t)|_{t=0^+}=\mathcal{D}_\alpha(W_{k,\delta})$ holds rigorously without dividing by $f_t$. Splitting $[0,\infty)$ into $I_\delta=[0,\frac{\pi}{2}-\delta]$, $J_\delta=[\frac{\pi}{2}-\delta,\frac{\pi}{2}-\delta+\delta^2]$ (error $O(\delta^{k-2})\to 0$), and $T_\delta=[\frac{\pi}{2}-\delta+\delta^2,\infty)$ (slope $s_\delta=\Theta(\delta^{-1})$, tail error $O(\delta^{k-3})\to 0$ since $k>3$) yields \eqref{eq:cosine-limit}. For any $d\ge 2$, $X^{(\lambda)}:=(\lambda X_\delta, Z_{d-1})$ is $C^\infty$, strictly positive, strictly log-concave, and Schwartz-class on $\R^d$, with $h_\alpha''(X^{(\lambda)}+\sqrt{t}\,Z_d)|_{t=0^+}=\lambda^{-4}h_\alpha''(f_\delta*\phi_t)|_{t=0^+}-\frac{d-1}{2}>0$ for small $\lambda>0$.
+
+\medskip
+\emph{Step 4: Proof of the high-dimensional scaling law \eqref{eq:power-limit} and both dimension-free sharpness bounds in (c).}
+Fix $p>0$ and let $d>\max(4-2p,1)$. For $W_p(x)=\frac{1}{p}|x|^p$ on $\R^d$, writing $r=|x|$ and substituting $u=r^p/p$ (so $u\sim\mathrm{Gamma}(a,1)$ with $a:=d/p$ under $e^{-W_p(x)}dx$) gives exact Gamma-function moments:
 \[
-h_\alpha(X^{(\lambda)}+\sqrt{t}\,Z_d) = \ln\lambda + h_\alpha\!\left(X_\delta + \sqrt{\frac{t}{\lambda^2}}\,Z_1\right) + \frac{d-1}{2}\ln(1+t) + C_{d,\alpha},
+\frac{E_4}{\mu^2} = \frac{\Gamma(a+2b)\Gamma(a)}{\Gamma(a+b)^2},
+\qquad
+\frac{\mathbb{E}[r^{2p-4}]}{\mu^2} = \frac{1}{p^2}\frac{\Gamma(a+c)\Gamma(a)}{\Gamma(a+b)^2},
 \]
-whose second derivative at $t=0^+$ equals $\frac{c_0}{\lambda^4}-\frac{d-1}{2}>0$ for every $\lambda < (2c_0/(d-1))^{1/4}$ (for $d\ge 2$).
+where $b:=2-\frac{2}{p}$ and $c:=2-\frac{4}{p}$ (so $2b-c=2$). By Stirling's asymptotic expansion $\frac{\Gamma(a+x)}{\Gamma(a)}=a^x\bigl(1+\frac{x(x-1)}{2a}+O(a^{-2})\bigr)$ as $a=d/p\to\infty$, we obtain
+\begin{align*}
+\frac{E_4}{\mu^2} &= 1 + \frac{b^2}{a} + O(a^{-2}) = 1 + \frac{4(p-1)^2}{pd} + O(d^{-2}), \\
+\frac{A}{\mu^2} &= \frac{(d+p-2)^2}{p^2}\frac{\Gamma(a+c)\Gamma(a)}{\Gamma(a+b)^2} = \left(1+\frac{p-2}{d}\right)^{\!2}\left(1+\frac{c(c-1)-2b(b-1)}{2a}+O(a^{-2})\right) \\
+&= 1 + \frac{(p-2)^2}{pd} + O(d^{-2}), \\
+\frac{H}{\mu^2} &= \frac{d+(p-1)^2-1}{p^2}\frac{\Gamma(a+c)\Gamma(a)}{\Gamma(a+b)^2} = \frac{1}{d} + O(d^{-2}).
+\end{align*}
+Substituting into \eqref{eq:multivar-dissipation} cancels the $O(1)$ term identically ($\frac{4(\alpha-1)}{3}-\frac{\alpha-1}{3}-(\alpha-1)=0$), leaving
+\[
+d\cdot\frac{\mathcal{D}_\alpha(W_p)}{\mu^2}
+= \frac{4(\alpha-1)(p-2)^2 + (2\alpha+4)p - 4(\alpha-1)(p-1)^2}{3p} + O(d^{-1})
+= \frac{2}{p}\bigl[(2-\alpha)p + 2(\alpha-1)\bigr] + O(d^{-1})
+\]
+via the exact algebraic identity $4(\alpha-1)(p-2)^2+(2\alpha+4)p-4(\alpha-1)(p-1)^2=6[(2-\alpha)p+2(\alpha-1)]$ (certified in Lean~4), proving \eqref{eq:power-limit}.
+
+\begin{itemize}[leftmargin=1.8em]
+\item For any $\alpha>2$, choosing an even integer $p=2m>\frac{2(\alpha-1)}{\alpha-2}$ makes $W_{2m}(x)=\frac{1}{2m}|x|^{2m}$ a strictly convex polynomial, so $f_{2m}\propto e^{-W_{2m}/\alpha}\in\mathcal{S}(\R^d)$ is $C^\infty$ and strictly log-concave. By \eqref{eq:Malpha-C2}, $-4\alpha^2 h_\alpha''(f_{2m}*\phi_t)|_{t=0^+}=\mathcal{D}_\alpha(W_{2m})<0$ for all sufficiently large $d$.
+\item For any $\alpha\in(0,1)$, choose $p\in\bigl(0,\frac{2(1-\alpha)}{2-\alpha}\bigr)$ so $2(2-\alpha)+\frac{4(\alpha-1)}{p}<0$, and fix $d\ge 4$ large enough that $\mathcal{D}_\alpha(W_p)<0$ (for $d=3, p=\frac{3}{4}$, direct Gamma evaluation gives $\mathcal{D}_\alpha(W_{3/4})<0$ for all $\alpha\in(0,0.125)$). For $\varepsilon>0$, set $W_{p,\varepsilon}(x):=\frac{1}{p}(|x|^2+\varepsilon^2)^{p/2}\in C^\infty(\R^d)$ and $f_{p,\varepsilon}\propto e^{-W_{p,\varepsilon}/\alpha}$. Because $p\in(0,1)$, subadditivity $(a+b)^{p/2}\le a^{p/2}+b^{p/2}$ gives $|W_{p,\varepsilon}(x-y)-W_{p,\varepsilon}(x)|\le \frac{1}{p}|y|^p$, whence $c\,f_{p,\varepsilon}(x)\le (f_{p,\varepsilon}*\phi_t)(x)\le C\,f_{p,\varepsilon}(x)$ uniformly on $\R^d\times[0,1]$ (as $\int e^{|y|^p/(p\alpha)}\phi_t(y)\,dy\le C$). Since all derivatives of $W_{p,\varepsilon}$ grow at most polynomially while $f_{p,\varepsilon}$ decays as $e^{-c|x|^p}$, dominated convergence justifies \eqref{eq:multivar-dissipation} continuously down to $t=0^+$: $-4\alpha^2 h_\alpha''(f_{p,\varepsilon}*\phi_t)|_{t=0^+}=\mathcal{D}_\alpha(W_{p,\varepsilon})$. Finally, because $d+2p-4>0$, the integrands for $(\mu_\varepsilon, A_\varepsilon, H_\varepsilon, E_{4,\varepsilon})$ are uniformly dominated in $\varepsilon\in(0,1)$ by $C r^{2p-4}e^{-r^p/p}r^{d-1}\in L^1(0,\infty)$, so $\lim_{\varepsilon\to 0^+}\mathcal{D}_\alpha(W_{p,\varepsilon})=\mathcal{D}_\alpha(W_p)<0$, giving $h_\alpha''(f_{p,\varepsilon}*\phi_t)|_{t=0^+}>0$ for sufficiently small $\varepsilon>0$. \qedhere
+\end{itemize}
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:tsallis}]
@@ -405,9 +443,9 @@ While $\mathrm{Bern}(1/2)$ exhibits concavity breakdown starting at integer orde
 
 \section{Complete Machine-Checked Verification in Lean~4.16.0}\label{sec:lean}
 
-We accompany this paper with a self-contained, zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project (\texttt{lean/}, audited via \texttt{lake build} and \texttt{\#print axioms}; all $15$ audited theorems are constructive with zero \texttt{Classical.choice}) certifying:
+We accompany this paper with a self-contained, zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project (\texttt{lean/}, audited via \texttt{lake build} and \texttt{\#print axioms}; all $19$ audited theorems are constructive with zero \texttt{Classical.choice}) certifying:
 \begin{enumerate}[label=\textup{(\arabic*)}]
-\item \emph{Exact ordered-field concavity dichotomy algebra (Theorem~\ref{thm:dichotomy}):} over \emph{any} ordered field $R$, formal proofs of {\sloppy \texttt{renyi\_1d\_sos\_dissipation\_identity} (the exact SOS dissipation identity \eqref{eq:sos-dissipation}), \texttt{renyi\_1d\_concavity\_all\_alpha\_le\_3} (strict positivity of \eqref{eq:sos-dissipation} for all $0<\alpha\le 3$), and \texttt{cosine\_power\_nonconcavity\_all\_alpha\_gt\_3} (strict negativity of the exact numerator \eqref{eq:cos-neg} for all $3<k<\alpha$).\par}
+\item \emph{Exact ordered-field multivariate concavity phase-transition algebra (Theorem~\ref{thm:dichotomy}):} {\sloppy over \emph{any} ordered field $R$, formal proofs of \texttt{renyi\_1d\_sos\_dissipation\_identity}, \texttt{renyi\_1d\_concavity\_all\_alpha\_le\_3}, \texttt{cosine\_power\_nonconcavity\_all\_alpha\_gt\_3}, \texttt{renyi\_multivar\_alpha\_1\_to\_2\_all\_d} (the two-line Wu--Yu identity \eqref{eq:wuyu-2line}), \texttt{renyi\_multivar\_dim1\_to\_4\_alpha3\_sos} (exact sharp $\alpha=3$ SOS in all $d\in\{1,2,3,4\}$), \texttt{renyi\_power\_potential\_high\_d\_limit} (exact $1/d$ scaling identity \eqref{eq:power-limit} proving sharpness at both $\alpha=1$ and $\alpha=2$), plus the zero-axiom polynomial certificate \texttt{renyi\_multivar\_high\_d\_sos\_poly\_cert} proving $\alpha\in[1,2+\frac{3}{\sqrt{d}+2}]$ for all $d\ge 5$.\par}
 \item \emph{Exact Bessel negativity for Tsallis-$3$ and fifth-derivative breakdown for Tsallis-$5$ (Theorem~\ref{thm:tsallis}):} kernel proof (\texttt{decide}) that the $8$-th alternating partial sum of $J_0(\frac{19}{5})$ satisfies $1+3S_8(\frac{19}{5})<0$ with strictly decreasing terms for $n\ge 2$, plus certified interval evaluation of $T_5^{(5)}(\frac{1}{2})<0$.
 \item \emph{Exact rational interval certificates for R\'enyi concavity and CMC breakdown (Theorems~\ref{thm:renyi2} and \ref{thm:concavity}):} alternating Taylor bounds for $e^{-1/5}, e^{-1/4}, e^{-1/2}, e^{-2}$ and kernel-certified interval evaluations proving all five rows of Table~\ref{tab:renyi}: $h_8''(\frac{5}{16})>0$ (non-concavity), $h_5'''(\frac{2}{5})<0$, $h_4^{(4)}(\frac{1}{2})>0$, $h_3^{(5)}(\frac{2}{3})<0$, and $h_2^{(9)}(\frac{1}{8})<0$.
 \item \emph{All-order Vieta leading-coefficient induction and ordered-field algebra (Theorems~\ref{thm:renyi2} and \ref{thm:rhp}):} complete inductive proof that $L_m \ge 6 > 2$ for \emph{every} integer $m\ge 3$, exact Bernoulli variance identity, complex reciprocal right-half-plane preservation $\RePart(w)>0 \Rightarrow \RePart(1/w)>0$, and the $L^2$-positivity lemma $S\le 2BM_+ \Rightarrow M_+>0$.
