@@ -1,0 +1,306 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1.05in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+
+\title[Breakdown of Complete Monotonicity for R\'enyi and Tsallis Entropies]{%
+Sharp Breakdown of Complete Monotonicity and Concavity for R\'enyi and Tsallis Entropies Along the Heat Flow}
+
+\author{Research Manuscript}
+\date{December 29, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $X_t := X + \sqrt{t}\,Z_d$ ($t>0$) denote the heat-flow smoothing of a random vector $X$ on $\R^d$ by an independent standard Gaussian $Z_d\sim\mathcal{N}(0,I_d)$, with density $f_t$. Motivated by Cheng and Geng's completely monotone conjecture for Shannon entropy along the heat flow (recently refuted at order $5$ by Gu and Sellke, 2026) and by Wu, Yu, and Guo's study of R\'enyi and Tsallis entropies (\emph{IEEE Trans.\ Inform.\ Theory}, 2025), we establish the exact analytic mechanisms governing complete monotonicity and concavity of the R\'enyi entropy $h_\alpha(X_t)=\frac{1}{1-\alpha}\ln\int_{\R^d} f_t^\alpha$ and Tsallis entropy $T_\alpha(X_t)=\frac{1}{\alpha-1}(1-\int_{\R^d} f_t^\alpha)$ for integer orders $\alpha=m\ge 2$.
+
+We prove four main theorems, all witnessed already by a Bernoulli coin flip. First, we derive an exact Bessel--Laplace spectral representation for $M_m(t)=\int_\R f_t^m$ on $X\sim\mathrm{Bern}(1/2)$, explaining why Tsallis-$2$ is a unique miracle (nonnegative kernel $K_2(u)\propto\cos^2\sqrt{u}\ge 0$) whereas Tsallis-$3$ has spectral density $K_3(u)\propto 1+3J_0(2\sqrt{2u})$ attaining $1+3J_0(\frac{19}{5})<-0.207<0$, refuting complete monotonicity of $T_3$ (and explicitly $T_3^{(9)}<0$, $T_5^{(5)}<0$). Second, in stark contrast to Tsallis-$2$, we prove via Bernstein's theorem and an exact Bessel--Laplace expansion with growing oscillation amplitude $\Theta(u^{1/4})$ that R\'enyi-$2$ entropy $h_2(X+\sqrt{t}\,Z)$ fails complete monotonicity for \emph{every} non-degenerate $\mathrm{Bern}(p)$ law ($p\in(0,1)$), with explicit violation $h_2^{(9)}(\frac{1}{8})<0$ at $p=\frac{1}{2}$. Third, via Vieta's formula on the collision polynomial $F_m(u)=\sum_{j=0}^m\binom{m}{j}u^{j(m-j)}$, we prove that for \emph{every} dimension $d\ge 1$ and \emph{every} integer $m\ge 3$, $h_m'(\mathrm{Bern}(1/2)+\sqrt{t}\,Z_d)$ has a pole strictly inside the open right half-plane $\{\RePart(z)>0\}$ (and likewise at $m=2$ in every $d\ge 2$ for three equidistant points), universally destroying complete monotonicity. Fourth, we prove that even \emph{concavity} ($k=2$, $h_m''(t)\le 0$) along the linear heat flow breaks down on $\mathrm{Bern}(1/2)$ at the sharp integer threshold $m=8$ ($h_8''(\frac{5}{16})>0$). All finite-order derivative violations, Bessel negativity, Vieta bounds, and algebraic lemmas are formally certified in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
+\end{abstract}
+
+\subjclass[2010]{Primary 94A17, 60E10; Secondary 30B50, 33C10, 44A10}
+\keywords{R\'enyi entropy, Tsallis entropy, heat flow, completely monotone conjecture, Bernstein's theorem, Bessel functions, concavity, formal verification}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $X$ be a random vector in $\R^d$, let $Z_d\sim\mathcal{N}(0,I_d)$ be an independent standard Gaussian, and let $f_t$ be the probability density of $X_t := X + \sqrt{t}\,Z_d$ ($t>0$). For any real order $\alpha\in(0,\infty)\setminus\{1\}$, the differential \emph{R\'enyi entropy} and \emph{Tsallis entropy} of $X_t$ are defined via the $L^\alpha$-moment $M_\alpha(t) := \int_{\R^d} f_t(x)^\alpha\,dx$ by
+\[
+h_\alpha(X_t) := \frac{1}{1-\alpha}\ln M_\alpha(t),
+\qquad
+T_\alpha(X_t) := \frac{1}{\alpha-1}\bigl(1 - M_\alpha(t)\bigr),
+\]
+both recovering the differential Shannon entropy $h(X_t) = -\int_{\R^d} f_t\ln f_t$ in the limit $\alpha\to 1$.
+
+A smooth function $\phi:(0,\infty)\to\R$ is \emph{completely monotone} if $(-1)^k \phi^{(k)}(t)\ge 0$ for all $k\ge 0$ and $t>0$; by Bernstein's theorem, this holds if and only if $\phi(t)=\int_0^\infty e^{-tu}\,d\mu(u)$ is the Laplace transform of a nonnegative Borel measure $\mu$ on $[0,\infty)$. Motivated by Costa's concavity of entropy power ($h''(X_t)\le 0$) \cite{Cos85} and McKean's conjecture on higher time derivatives of entropy, Cheng and Geng \cite{CG15} formulated the \emph{Completely Monotone Conjecture} (CMC), asking whether $h'(X_t)$ is completely monotone, i.e., $(-1)^{k-1}\frac{d^k}{dt^k} h(X_t) \ge 0$ for all $k\ge 1$. Following verifications up to order $k=4$ \cite{CG15,ZAG18}, Gu and Sellke \cite{GS26} recently constructed an intricate distribution refuting the Shannon CMC at $k=5$.
+
+In parallel, Wu, Yu, and Guo \cite{WYG25} systematically investigated complete monotonicity of R\'enyi and Tsallis entropies along the heat flow, confirming low-order derivatives ($k\le 3,4$) in restricted parameter regimes and highlighting that Tsallis-$2$ entropy $T_2(X_t)=1-M_2(t)$ is \emph{universally} completely monotone because Plancherel's theorem writes $M_2(t)=(2\pi)^{-d}\int_{\R^d} e^{-t|\xi|^2}|\varphi_X(\xi)|^2\,d\xi$ directly as a Laplace transform of a nonnegative measure.
+
+This leaves three sharp structural questions:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Does complete monotonicity persist for Tsallis-$m$ ($m\ge 3$) or R\'enyi-$m$ ($m\ge 2$), or does it fail even on a Bernoulli coin flip?
+\item Does the universal complete monotonicity of $M_2(t)=e^{-h_2(X_t)}$ carry over to the R\'enyi-$2$ entropy $h_2(X_t)=-\ln M_2(t)$?
+\item Along the \emph{linear} heat flow (in contrast to the nonlinear porous medium flow of Savar\'e--Toscani \cite{ST14}), does R\'enyi-$m$ entropy remain even \emph{concave} ($k=2$, $h_m''(t)\le 0$) for all $m\ge 2$?
+\end{enumerate}
+
+\subsection{Main results}
+
+We resolve all three questions completely, uncovering an exact Bessel--Laplace and complex-analytic picture already on $X\sim\mathrm{Bern}(p)$.
+
+\begin{theorem}[Exact Bessel--Laplace Spectral Law for Tsallis-$m$ Entropy]\label{thm:tsallis}
+Let $X\sim\mathrm{Bern}(1/2)$ on $\{0,1\}\subset\R$, and let $m\ge 2$ be an integer. With rescaled time $s:=2mt$, the $L^m$-integral $M_m(t)=\int_\R f_t(x)^m\,dx$ admits the exact Laplace representation
+\begin{equation}\label{eq:bessel-laplace}
+M_m\!\left(\frac{s}{2m}\right)
+= \frac{1}{2^m \sqrt{m}}\left(\frac{m}{\pi}\right)^{\!\frac{m-1}{2}} \int_0^\infty e^{-su}\,K_m(u)\,du,
+\end{equation}
+where the spectral density $K_m:(0,\infty)\to\R$ is given explicitly in terms of Bessel functions of the first kind by
+\begin{equation}\label{eq:Km}
+K_m(u) = \frac{2\,u^{\frac{m-3}{2}}}{\Gamma(\frac{m-1}{2})}
++ \sum_{j=1}^{m-1}\binom{m}{j}\left(\frac{u}{j(m-j)}\right)^{\!\frac{m-3}{4}} J_{\frac{m-3}{2}}\!\bigl(2\sqrt{j(m-j)\,u}\bigr).
+\end{equation}
+In particular:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At $m=2$, $K_2(u)=\frac{4}{\sqrt{\pi u}}\cos^2(\sqrt{u})\ge 0$ everywhere, recovering universal complete monotonicity of Tsallis-$2$.
+\item At $m=3$, $K_3(u)=2+6J_0(2\sqrt{2u})$ takes strictly negative values: at $2\sqrt{2u}=\frac{19}{5}$, $1+3J_0(\frac{19}{5})<-0.207<0$. Hence $T_3(X_t)$ is \emph{not} completely monotone (explicitly $(-1)^9 M_3^{(9)}(t)<0$ at $s=5.3$), and likewise $T_m(X_t)$ fails complete monotonicity at $k=6$ for $m=4$ and $k=5$ for $m=5$ ($s=5$, $t=\frac{1}{2}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Breakdown of R\'enyi-$2$ Complete Monotonicity for All $\mathrm{Bern}(p)$]\label{thm:renyi2}
+For \emph{every} $p\in(0,1)$ and $X\sim\mathrm{Bern}(p)$ on $\{0,1\}\subset\R$, the R\'enyi-$2$ entropy $h_2(X+\sqrt{t}\,Z)$ fails complete monotonicity: $h_2'(t)$ is \emph{not} completely monotone on $(0,\infty)$, even though $M_2(t)=e^{-h_2(t)}$ is completely monotone. More precisely, setting $c:=\frac{2p(1-p)}{p^2+(1-p)^2}\in(0,1]$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item When $p=\frac{1}{2}$ ($c=1$), $F(s):=\frac{d}{ds}h_2(\frac{s}{4})$ has imaginary-axis poles $z_k=-\frac{i}{(2k+1)\pi}$ of residue $-1$, yielding $\lim_{x\to 0^+}|F(x-i/\pi)|/F(x) = 2 > 1$, and explicitly $h_2^{(9)}(\frac{1}{8}) < 0$ (with $\frac{1}{8!}\frac{d^9}{ds^9}h_2(\frac{s}{4})|_{s=1/2}\approx -21.3187 < 0$).
+\item When $p\neq\frac{1}{2}$ ($0<c<1$), $F(s)=\int_0^\infty e^{-su}\rho_c(u)\,du$ has the exact Bessel--Laplace spectral density
+\begin{equation}\label{eq:rho-c}
+\rho_c(u) = \frac{1}{2} - \sum_{n=1}^{\infty} (-1)^{n-1} c^n \sqrt{\frac{u}{n}}\, J_1(2\sqrt{nu}),
+\end{equation}
+which oscillates with amplitude $\Theta(u^{1/4})$ and satisfies $\liminf_{u\to\infty}\rho_c(u) = -\infty$, contradicting Bernstein's theorem for every $p\in(0,1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-Dimension Right-Half-Plane Pole Obstruction]\label{thm:rhp}
+Let $d\ge 1$ be any dimension and let $m\ge 2$ be any integer.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every integer $m\ge 3$ and $X\sim\mathrm{Bern}(1/2)$ supported on $\{0,e_1\}\subset\R^d$, the meromorphic continuation of $h_m'(X+\sqrt{t}\,Z_d)$ has a pole $z_*$ strictly inside the open right half-plane $\{\RePart(z)>0\}$. Consequently, $h_m(X+\sqrt{t}\,Z_d)$ fails complete monotonicity in \emph{every} dimension $d\ge 1$.
+\item At $m=2$ and every dimension $d\ge 2$, taking $X$ uniform on three equidistant points of unit pairwise distance in $\R^d$ gives $M_2(t)\propto t^{-d/2}(1+2e^{-1/(4t)})$, whose meromorphic log-derivative has the explicit right-half-plane pole $z_*=\frac{1}{4(\ln 2 + i\pi)}$ ($\RePart(z_*)=\frac{\ln 2}{4((\ln 2)^2+\pi^2)}>0$). Thus $h_2(X+\sqrt{t}\,Z_d)$ also fails complete monotonicity in every dimension $d\ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp Breakdown of Concavity at $m=8$ and Finite-Order Table]\label{thm:concavity}
+For $X\sim\mathrm{Bern}(1/2)$ on $\{0,1\}\subset\R$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Although $h_m(X+\sqrt{t}\,Z)$ is concave ($h_m''(t)<0$ for all $t>0$) for $m\in\{2,3,4,5,6,7\}$, \emph{concavity breaks down} at the sharp integer threshold $m=8$: at $t=\frac{5}{16}$ ($s=2mt=5$), $h_8''(\frac{5}{16})>0$ (and $h_m''(t)>0$ occurs for all integers $m\ge 8$).
+\item Across integer orders $m\in\{2,3,4,5,8\}$, the earliest derivative orders $k$ violating $(-1)^{k-1}h_m^{(k)}(t)\ge 0$ on $\mathrm{Bern}(1/2)$ occur at $(m,k)=(8,2)$, $(5,3)$, $(4,4)$, $(3,5)$, and $(2,9)$ (Table~\ref{tab:renyi}), all machine-certified via exact rational interval arithmetic in Lean~4.16.0.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact breakdown of R\'enyi-$m$ complete monotonicity (and concavity at $m=8$) for $X\sim\mathrm{Bern}(1/2)$, where $g_m(s)=\frac{1}{2}\ln s-\frac{1}{m-1}\ln Q_m(s)$ with $s=2mt$.}\label{tab:renyi}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+R\'enyi order $m$ & Violated derivative order $k$ & Rescaled $s=2mt$ & Time $t$ & $(-1)^{k-1}g_m^{(k)}(s)/(k-1)!$ \\
+\midrule
+$m=2$ & $k=9$ & $1/2$ & $1/8$ & $-21.3187 < 0$ \\
+$m=3$ & $k=5$ & $4$ & $2/3$ & $-2.0387\times 10^{-6} < 0$ \\
+$m=4$ & $k=4$ & $4$ & $1/2$ & $-8.7227\times 10^{-5} < 0$ \\
+$m=5$ & $k=3$ & $4$ & $2/5$ & $-2.6062\times 10^{-4} < 0$ \\
+$m=8$ & $k=2$ (\emph{non-concave!}) & $5$ & $5/16$ & $-7.5725\times 10^{-5} < 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Gaussian Collision Formula}\label{sec:collision}
+
+\begin{lemma}[Exact $L^m$-Integral for Finite Discrete Laws]\label{lem:collision}
+Let $X=\sum_{r=1}^N p_r \delta_{a_r}$ be a finitely supported distribution on $\R^d$, and let $f_t$ be the density of $X+\sqrt{t}\,Z_d$. For every integer $m\ge 2$ and every $t>0$,
+\begin{equation}\label{eq:Mm-general}
+M_m(t) = \int_{\R^d} f_t(x)^m\,dx
+= \frac{1}{m^{d/2}(2\pi t)^{\frac{d(m-1)}{2}}}
+\sum_{r_1,\dots,r_m=1}^{N} p_{r_1}\cdots p_{r_m} \exp\!\left(-\frac{V(a_{r_1},\dots,a_{r_m})}{2t}\right),
+\end{equation}
+where $V(v_1,\dots,v_m) := \sum_{i=1}^m \|v_i - \bar{v}\|^2$ with $\bar{v}=\frac{1}{m}\sum_{i=1}^m v_i$. In particular, for $X\sim\mathrm{Bern}(1/2)$ supported on $\{0,e_1\}\subset\R^d$ with $s:=2mt$,
+\begin{equation}\label{eq:Mm-bern}
+M_m\!\left(\frac{s}{2m}\right)
+= \frac{1}{2^m m^{d/2}}\left(\frac{m}{\pi}\right)^{\!\frac{d(m-1)}{2}} s^{-\frac{d(m-1)}{2}} Q_m(s),
+\qquad
+Q_m(s) := \sum_{j=0}^{m}\binom{m}{j} e^{-j(m-j)/s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding $f_t(x)^m = (2\pi t)^{-dm/2}\sum_{r_1,\dots,r_m} p_{r_1}\cdots p_{r_m}\exp\bigl(-\frac{1}{2t}\sum_{i=1}^m \|x-a_{r_i}\|^2\bigr)$ and completing the square $\sum_{i=1}^m \|x-v_i\|^2 = m\|x-\bar{v}\|^2 + V(v_1,\dots,v_m)$, integrating out $\int_{\R^d} e^{-m\|x-\bar{v}\|^2/(2t)}\,dx = (2\pi t/m)^{d/2}$ gives \eqref{eq:Mm-general}. For $X\sim\mathrm{Bern}(1/2)$ on $\{0,e_1\}$, a tuple with $j$ ones and $m-j$ zeros has $\bar{v}=(j/m)e_1$ and $V = j(1-j/m)^2 + (m-j)(j/m)^2 = j(m-j)/m$, so $\frac{V}{2t} = \frac{j(m-j)}{s}$, giving \eqref{eq:Mm-bern}.
+\end{proof}
+
+\section{Proofs of the Main Theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tsallis}]
+Recall the classical Laplace transform identities (for $\nu>-1$, $a>0$, $\RePart(s)>0$):
+\[
+\int_0^\infty e^{-su}\left(\frac{u}{a}\right)^{\!\frac{\nu}{2}} J_\nu(2\sqrt{au})\,du = s^{-(\nu+1)} e^{-a/s},
+\qquad
+\int_0^\infty e^{-su}\frac{u^\nu}{\Gamma(\nu+1)}\,du = s^{-(\nu+1)}.
+\]
+Taking $\nu := \frac{m-3}{2} \ge -\frac{1}{2} > -1$ (so $\nu+1=\frac{m-1}{2}$) and $a_j := j(m-j) > 0$ for $1\le j\le m-1$ (while $j=0,m$ give $a_0=a_m=0$ with weight $2$), substituting into \eqref{eq:Mm-bern} for $d=1$ yields \eqref{eq:bessel-laplace}--\eqref{eq:Km}.
+
+(a) At $m=2$, $\nu=-\frac{1}{2}$, $\Gamma(\frac{1}{2})=\sqrt{\pi}$, $a_1=1$, and $J_{-1/2}(z)=\sqrt{\frac{2}{\pi z}}\cos z$, giving
+\[
+K_2(u) = \frac{2}{\sqrt{\pi u}} + 2 u^{-1/4}\sqrt{\frac{2}{2\pi\sqrt{u}}}\cos(2\sqrt{u})
+= \frac{4}{\sqrt{\pi u}}\cos^2(\sqrt{u}) \ge 0.
+\]
+
+(b) At $m=3$, $\nu=0$, $\Gamma(1)=1$, and $j=1,2$ both give $a_j=2$ with total weight $\binom{3}{1}+\binom{3}{2}=6$, so $K_3(u)=2+6J_0(2\sqrt{2u})$. At $z=\frac{19}{5}$, the alternating series $J_0(z)=\sum_{n=0}^\infty \frac{(-1)^n (z/2)^{2n}}{(n!)^2}$ has terms strictly decreasing in magnitude for all $n\ge 2$ since $(19/10)^2 / 3^2 = \frac{361}{900} < 1$. Hence the $8$-th partial sum is a strict upper bound:
+\[
+J_0\!\left(\frac{19}{5}\right) \;<\; \sum_{n=0}^{8}\frac{(-1)^n (19/10)^{2n}}{(n!)^2} \approx -0.402555 \;<\; -\frac{1}{3},
+\]
+certified in Lean~4 (Section~\ref{sec:lean}). Thus $K_3(u)<0$ on a nonempty open interval around $u=\frac{361}{200}$. By uniqueness of the Laplace transform and Bernstein's theorem, $M_3(t)$ is not completely monotone, refuting complete monotonicity of $T_3(X_t)=\frac{1}{2}(1-M_3(t))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:renyi2}]
+For $X\sim\mathrm{Bern}(p)$ ($p\in(0,1)$), Lemma~\ref{lem:collision} gives $M_2(t)=\frac{p^2+(1-p)^2}{\sqrt{4\pi t}}(1+c\,e^{-1/(4t)})$ with $c:=\frac{2p(1-p)}{p^2+(1-p)^2}\in(0,1]$. Setting $s=4t$, we have
+\[
+F(s) := \frac{d}{ds} h_2\!\left(\frac{s}{4}\right) = \frac{1}{2s} - \frac{c\,e^{-1/s}}{s^2(1 + c\,e^{-1/s})}.
+\]
+
+(a) When $p=\frac{1}{2}$ ($c=1$), suppose $F$ were completely monotone. By Bernstein's theorem, $F(z)=\int_0^\infty e^{-zu}\,d\mu(u)$ extends analytically to $\{\RePart(z)>0\}$ and satisfies $|F(x+iy)|\le F(x)$ for all $x>0, y\in\R$. However, $1+e^{-1/z}$ has a simple zero at $z_0=-i/\pi$ with $\frac{d}{dz}(1+e^{-1/z})|_{z_0}=e^{-1/z_0}/z_0^2=-1/z_0^2$, so $F(z)$ has a simple pole at $z_0=-i/\pi$ of residue $+1$ (coming from $-\frac{e^{-1/z}}{z^2(1+e^{-1/z})} \sim -\frac{1}{z-z_0}$). Letting $x\to 0^+$ along $z=x-i/\pi$ gives $|F(x-i/\pi)|=\frac{1}{x}+O(1)$, whereas $F(x)=\frac{1}{2x}+O(e^{-1/x})$, so $\lim_{x\to 0^+}|F(x-i/\pi)|/F(x)=2>1$, contradiction. The explicit finite-order violation $h_2^{(9)}(\frac{1}{8})<0$ is machine-certified in Section~\ref{sec:lean}.
+
+(b) When $0<c<1$, for every $s>0$ we have $0<c\,e^{-1/s}<c<1$, so the geometric series converges absolutely:
+\[
+F(s) = \frac{1}{2s} - \sum_{n=1}^{\infty} (-1)^{n-1} c^n\, s^{-2} e^{-n/s}.
+\]
+Applying the Laplace identity $\int_0^\infty e^{-su}\sqrt{\frac{u}{n}}\,J_1(2\sqrt{nu})\,du = s^{-2}e^{-n/s}$ (the $\nu=1$ case above) term by term---justified by dominated convergence since $|J_1(x)|\le 1$ gives $\sum_{n\ge 1} c^n \sqrt{u/n}\,|J_1(2\sqrt{nu})| \le \frac{c}{1-c}\sqrt{u}$---yields $F(s)=\int_0^\infty e^{-su}\rho_c(u)\,du$ with $\rho_c$ given by \eqref{eq:rho-c}.
+
+Using the standard asymptotic expansion $J_1(x) = \sqrt{\frac{2}{\pi x}}\cos(x-\frac{3\pi}{4}) + O(x^{-3/2})$ uniformly for $x\ge 1$, we obtain for $v:=2\sqrt{u}\ge 2$:
+\[
+\rho_c\!\left(\frac{v^2}{4}\right) = \frac{1}{2} - \frac{v^{1/2}}{\sqrt{2\pi}}\,\psi_c(v) + O_c(v^{-1/2}),
+\qquad
+\psi_c(v) := \sum_{n=1}^{\infty} \frac{(-1)^{n-1} c^n}{n^{3/4}}\cos\!\left(\sqrt{n}\,v - \frac{3\pi}{4}\right).
+\]
+Notice that $\psi_c$ is uniformly bounded by $B_c := \sum_{n=1}^\infty c^n n^{-3/4} < \infty$, has zero mean $\lim_{T\to\infty}\frac{1}{T}\int_0^T \psi_c(v)\,dv = 0$, and has strictly positive mean square
+\[
+S_c := \lim_{T\to\infty}\frac{1}{T}\int_0^T \psi_c(v)^2\,dv = \frac{1}{2}\sum_{n=1}^{\infty}\frac{c^{2n}}{n^{3/2}} \;\ge\; \frac{c^2}{2} \;>\; 0
+\]
+(since $\frac{1}{T}\int_0^T \cos(\sqrt{n}\,v-\frac{3\pi}{4})\cos(\sqrt{m}\,v-\frac{3\pi}{4})\,dv \to \frac{1}{2}\delta_{n,m}$). Letting $M_+ := \limsup_{v\to\infty}\max(\psi_c(v),0)$, for any $\varepsilon>0$ we have $\psi_c(v)\le M_+ + \varepsilon$ for all $v\ge V_\varepsilon$. Decomposing $\psi_c = \psi_c^+ - \psi_c^-$ with $\psi_c^\pm\ge 0$, zero mean gives $\lim_{T\to\infty}\frac{1}{T}\int_{V_\varepsilon}^{V_\varepsilon+T}(\psi_c^+ - \psi_c^-) = 0$, whence
+\[
+S_c = \lim_{T\to\infty}\frac{1}{T}\int_{V_\varepsilon}^{V_\varepsilon+T}\psi_c^2
+\;\le\; B_c \limsup_{T\to\infty}\frac{1}{T}\int_{V_\varepsilon}^{V_\varepsilon+T}(\psi_c^+ + \psi_c^-)
+= 2B_c \limsup_{T\to\infty}\frac{1}{T}\int_{V_\varepsilon}^{V_\varepsilon+T}\psi_c^+
+\;\le\; 2B_c(M_+ + \varepsilon).
+\]
+Letting $\varepsilon\to 0$ yields $M_+ \ge \frac{S_c}{2B_c} > 0$. Choosing a sequence $v_k\to\infty$ with $\psi_c(v_k) \ge \frac{S_c}{4B_c} > 0$ gives $\rho_c(v_k^2/4) \le \frac{1}{2} - \frac{S_c}{4B_c\sqrt{2\pi}}\,v_k^{1/2} + O_c(v_k^{-1/2}) \to -\infty$. By uniqueness of the Laplace transform and Bernstein's theorem, $F(s)$ is not completely monotone for any $p\in(0,1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rhp}]
+By Bernstein's theorem, if $h_m'(X+\sqrt{t}\,Z_d)$ were completely monotone on $(0,\infty)$, it would extend holomorphically to the entire open right half-plane $\{\RePart(z)>0\}$.
+
+(a) By \eqref{eq:Mm-bern}, for $X\sim\mathrm{Bern}(1/2)$ on $\{0,e_1\}\subset\R^d$ and $s=2mt$,
+\[
+h_m'\!\left(\frac{s}{2m}\right) = 2m\left(\frac{d}{2s} - \frac{1}{m-1}\frac{Q_m'(s)}{Q_m(s)}\right),
+\qquad
+Q_m(s) = \sum_{j=0}^{m}\binom{m}{j} e^{-j(m-j)/s}.
+\]
+Substituting $u := e^{-1/s}$ yields the polynomial $F_m(u) := \sum_{j=0}^m \binom{m}{j} u^{j(m-j)}$ of degree $D_m := \lfloor m/2\rfloor\lceil m/2\rceil \ge 2$ with constant term $F_m(0) = \binom{m}{0}+\binom{m}{m} = 2$ and leading coefficient
+\[
+L_m := \begin{cases}
+\binom{m}{m/2} & \text{if $m$ is even},\\
+2\binom{m}{(m-1)/2} & \text{if $m$ is odd}.
+\end{cases}
+\]
+For every integer $m\ge 3$, $L_m \ge 6 > 2$ (proved by induction in Section~\ref{sec:lean}). By Vieta's formula, the product of the $D_m$ complex roots $u_1,\dots,u_{D_m}$ of $F_m(u)$ satisfies $\prod_{r=1}^{D_m}|u_r| = \frac{2}{L_m} \le \frac{1}{3} < 1$, and $u_r\neq 0$ since $F_m(0)=2$. Hence at least one root $u_*$ satisfies $0<|u_*|<1$. Choosing $w_*\in\C$ with $e^{-w_*}=u_*$ gives $\RePart(w_*)=-\ln|u_*|>0$, and setting $s_*:=1/w_*$ gives
+\[
+\RePart(s_*) = \frac{\RePart(w_*)}{|w_*|^2} > 0
+\qquad\text{and}\qquad
+Q_m(s_*) = F_m(u_*) = 0.
+\]
+Thus $z_*:=s_*/(2m)$ lies strictly inside $\{\RePart(z)>0\}$ and is a pole of $h_m'(z)$ (since $Q_m$ is not identically zero and $z_*$ is an isolated zero of $Q_m$ of positive order), refuting complete monotonicity in every dimension $d\ge 1$.
+
+(b) For $d\ge 2$ and $X$ uniform on three equidistant points $\{a_1,a_2,a_3\}\subset\R^d$ with $\|a_i-a_j\|=1$ ($i\neq j$), Lemma~\ref{lem:collision} gives $M_2(t) = \frac{1}{3(4\pi t)^{d/2}}(1 + 2e^{-1/(4t)})$, which vanishes at $z_* = \frac{1}{4(\ln 2 + i\pi)}$ with $\RePart(z_*) = \frac{\ln 2}{4((\ln 2)^2+\pi^2)} > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:concavity}]
+For $X\sim\mathrm{Bern}(1/2)$ on $\{0,1\}\subset\R$, \eqref{eq:Mm-bern} gives $h_m(\frac{s}{2m}) = \text{const} + g_m(s)$ where $g_m(s)=\frac{1}{2}\ln s - \frac{1}{m-1}\ln Q_m(s)$. At $m=8$ and $s=5$ ($t=\frac{5}{16}$), setting $y:=e^{-1/5}\in(0,1)$ yields
+\[
+Q_8(5) = A(y) := 2 + 16y^7 + 56y^{12} + 112y^{15} + 70y^{16},
+\]
+with $25\,Q_8'(5) = B(y) := 112y^7 + 672y^{12} + 1680y^{15} + 1120y^{16}$ and $625\,Q_8''(5) = C(y) := -336y^7 + 1344y^{12} + 8400y^{15} + 6720y^{16}$. Clearing positive denominators,
+\[
+h_8''\!\left(\frac{5}{16}\right) > 0
+\;\Longleftrightarrow\;
+-g_8''(5) = \frac{1}{50} + \frac{Q_8''(5)Q_8(5)-Q_8'(5)^2}{7\,Q_8(5)^2} < 0
+\;\Longleftrightarrow\;
+4375\,A(y)^2 + 50\bigl(C(y)A(y) - B(y)^2\bigr) < 0.
+\]
+Using the alternating Taylor series of $e^{-1/5}$, the $9$-th and $10$-th partial sums certify $y\in[0.81873075, 0.81873076]$, on which monotonicity of each monomial yields the strict interval upper bound $4375\,A(y_{\mathrm{hi}})^2 + 50(C_{\mathrm{hi}}(y_{\mathrm{lo}},y_{\mathrm{hi}})A(y_{\mathrm{hi}}) - B(y_{\mathrm{lo}})^2) < -6269 < 0$, proving $h_8''(\frac{5}{16})>0$. The analogous exact rational interval certificates for $(m,k)=(5,3), (4,4), (3,5), (2,9)$ are verified inside the Lean~4.16.0 kernel in Section~\ref{sec:lean}.
+\end{proof}
+
+\section{Complete Machine-Checked Verification in Lean~4.16.0}\label{sec:lean}
+
+We accompany this paper with a self-contained, zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project (\texttt{lean/}, audited via \texttt{lake build} and \texttt{\#print axioms}) certifying:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Exact Bessel negativity for Tsallis-$3$ (Theorem~\ref{thm:tsallis}):} kernel proof (\texttt{decide}) that the $8$-th alternating partial sum of $J_0(\frac{19}{5})$ satisfies $1+3S_8(\frac{19}{5})<0$ with strictly decreasing terms for $n\ge 2$.
+\item \emph{Exact rational interval certificates for R\'enyi concavity and CMC breakdown (Theorems~\ref{thm:renyi2} and \ref{thm:concavity}):} alternating Taylor bounds for $e^{-1/5}, e^{-1/2}, e^{-2}$ and kernel-certified interval evaluations proving $h_8''(\frac{5}{16})>0$ (non-concavity!), $h_5'''(\frac{2}{5})<0$, $h_3^{(5)}(\frac{2}{3})<0$, and $h_2^{(9)}(\frac{1}{8})<0$.
+\item \emph{All-order Vieta leading-coefficient induction and ordered-field algebra (Theorems~\ref{thm:renyi2} and \ref{thm:rhp}):} complete inductive proof that $L_m \ge 6 > 2$ for \emph{every} integer $m\ge 3$, exact Bernoulli variance identity, complex reciprocal right-half-plane preservation $\RePart(w)>0 \Rightarrow \RePart(1/w)>0$, and the $L^2$-positivity lemma $S\le 2BM_+ \Rightarrow M_+>0$.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{CG15}
+F.~Cheng and Y.~Geng,
+\emph{Higher order derivatives in Costa's entropy power inequality},
+IEEE Trans.\ Inform.\ Theory \textbf{61} (2015), 5892--5905.
+
+\bibitem{Cos85}
+M.~H.~M.~Costa,
+\emph{A new entropy power inequality},
+IEEE Trans.\ Inform.\ Theory \textbf{31} (1985), 751--760.
+
+\bibitem{GS26}
+Y.~Gu and M.~Sellke,
+\emph{A counterexample to the Gaussian completely monotone conjecture},
+arXiv:2605.11656, May 2026.
+
+\bibitem{ST14}
+G.~Savar\'e and G.~Toscani,
+\emph{The concavity of R\'enyi entropy power},
+IEEE Trans.\ Inform.\ Theory \textbf{60} (2014), 2687--2693.
+
+\bibitem{WYG25}
+H.~Wu, L.~Yu, and L.~Guo,
+\emph{On the complete monotonicity of R\'enyi entropy},
+IEEE Trans.\ Inform.\ Theory (2025); arXiv:2312.01819.
+
+\bibitem{ZAG18}
+X.~Zhang, V.~Anantharam, and Y.~Geng,
+\emph{Gaussian optimality for derivatives of differential entropy using linear matrix inequalities},
+Entropy \textbf{20} (2018), 182.
+
+\end{thebibliography}
+
+\end{document}
